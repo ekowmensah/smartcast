@@ -152,11 +152,18 @@
                                     <div class="flex-grow-1 ms-3">
                                         <h6 class="mb-0"><?= htmlspecialchars($tenant['name'] ?? 'Unknown') ?></h6>
                                         <small class="text-muted">
+                                            <?php if (!empty($tenant['phone'])): ?>
+                                                <i class="fas fa-phone me-1"></i><?= htmlspecialchars($tenant['phone']) ?>
+                                            <?php endif; ?>
+                                            <?php if (!empty($tenant['phone']) && (!empty($tenant['website']) || !empty($tenant['email']))): ?>
+                                                <span class="mx-1">•</span>
+                                            <?php endif; ?>
                                             <?php if (!empty($tenant['website'])): ?>
-                                                <?= htmlspecialchars($tenant['website']) ?>
+                                                <i class="fas fa-globe me-1"></i><?= htmlspecialchars($tenant['website']) ?>
                                             <?php elseif (!empty($tenant['email'])): ?>
-                                                <?= htmlspecialchars($tenant['email']) ?>
-                                            <?php else: ?>
+                                                <i class="fas fa-envelope me-1"></i><?= htmlspecialchars($tenant['email']) ?>
+                                            <?php endif; ?>
+                                            <?php if (empty($tenant['phone']) && empty($tenant['website']) && empty($tenant['email'])): ?>
                                                 No contact info
                                             <?php endif; ?>
                                         </small>
