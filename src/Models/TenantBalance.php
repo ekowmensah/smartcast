@@ -296,7 +296,7 @@ class TenantBalance extends BaseModel
                 SELECT COALESCE(SUM(amount), 0) as total_paid
                 FROM payouts
                 WHERE tenant_id = :tenant_id
-                AND status = 'success'
+                AND status = 'paid'
             ";
             
             $payoutResult = $this->db->selectOne($payoutQuery, ['tenant_id' => $tenantId]);
