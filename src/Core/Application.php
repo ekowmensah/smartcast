@@ -138,6 +138,7 @@ class Application
             $router->get('/payouts/request', 'PayoutController@requestPayout');
             $router->post('/payouts/request', 'PayoutController@requestPayout');
             $router->get('/payouts/history', 'PayoutController@history');
+            $router->get('/payouts/details/{id}', 'PayoutController@details');
             $router->get('/payouts/methods', 'PayoutController@methods');
             $router->post('/payouts/methods', 'PayoutController@methods');
             $router->get('/payouts/add-method', 'PayoutController@addMethod');

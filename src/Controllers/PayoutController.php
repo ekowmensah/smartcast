@@ -130,6 +130,50 @@ class PayoutController extends BaseController
     }
     
     /**
+     * Payout details
+     */
+    public function details($payoutId)
+    {
+        $tenantId = $this->session->getTenantId();
+        
+        try {
+            $payout = $this->payoutModel->getPayoutWithDetails($payoutId);
+            
+            // Verify payout belongs to current tenant
+            if (!$payout || $payout['tenant_id'] != $tenantId) {
+                if ($this->isApiRequest()) {
+                    return $this->json(['success' => false, 'error' => 'Payout not found'], 404);
+                }
+                $this->redirect(ORGANIZER_URL . '/payouts/history', 'Payout not found', 'error');
+                return;
+            }
+            
+            // Return JSON for API requests
+            if ($this->isApiRequest()) {
+                return $this->json(['success' => true, 'payout' => $payout]);
+            }
+            
+            // Otherwise render view (if needed in future)
+            $this->view('organizer/payouts/details', [
+                'title' => 'Payout Details',
+                'breadcrumbs' => [
+                    ['title' => 'Payouts', 'url' => ORGANIZER_URL . '/payouts'],
+                    ['title' => 'History', 'url' => ORGANIZER_URL . '/payouts/history'],
+                    ['title' => 'Details']
+                ],
+                'payout' => $payout
+            ]);
+            
+        } catch (\Exception $e) {
+            error_log('Payout details error: ' . $e->getMessage());
+            if ($this->isApiRequest()) {
+                return $this->json(['success' => false, 'error' => 'Error loading payout details'], 500);
+            }
+            $this->redirect(ORGANIZER_URL . '/payouts/history', 'Error loading payout details', 'error');
+        }
+    }
+    
+    /**
      * Payout history
      */
     public function history()
@@ -370,7 +414,22 @@ class PayoutController extends BaseController
     public function cancelPayout($payoutId)
     {
         try {
-            $result = $this->payoutService->cancelPayout($payoutId, 'Cancelled by user');
+            if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+                $this->redirect(ORGANIZER_URL . '/payouts/history', 'Invalid request method', 'error');
+                return;
+            }
+
+            $this->validateCsrf(ORGANIZER_URL . '/payouts/history');
+
+            $tenantId = $this->session->getTenantId();
+            $payout = $this->payoutModel->find($payoutId);
+
+            if (!$payout || intval($payout['tenant_id']) !== intval($tenantId)) {
+                $this->redirect(ORGANIZER_URL . '/payouts/history', 'Payout not found', 'error');
+                return;
+            }
+
+            $result = $this->payoutService->cancelPayout($payoutId, 'Cancelled by organizer');
             
             if ($result) {
                 $this->redirect(ORGANIZER_URL . '/payouts/history', 
@@ -474,6 +533,19 @@ class PayoutController extends BaseController
      */
     private function generatePayoutReceipt($payout)
     {
+        $recipientDetails = [];
+        if (!empty($payout['recipient_details'])) {
+            $decoded = json_decode($payout['recipient_details'], true);
+            if (is_array($decoded)) {
+                $recipientDetails = $decoded;
+            }
+        }
+
+        $methodLabel = ucwords(str_replace('_', ' ', $payout['payout_method'] ?? 'N/A'));
+        $methodLines = $this->formatReceiptMethodDetails($payout['payout_method'] ?? '', $recipientDetails);
+        $requestedAt = $payout['created_at'] ?? ($payout['requested_at'] ?? null);
+        $processedAt = $payout['processed_at'] ?? null;
+
         // Set headers for text receipt download
         header('Content-Type: text/plain');
         header('Content-Disposition: attachment; filename="payout-receipt-' . $payout['payout_id'] . '.txt"');
@@ -482,15 +554,53 @@ class PayoutController extends BaseController
         echo "========================\n\n";
         echo "Payout ID: " . $payout['payout_id'] . "\n";
         echo "Organization: " . $payout['tenant_name'] . "\n";
-        echo "Amount: $" . number_format($payout['amount'], 2) . "\n";
-        echo "Processing Fee: $" . number_format($payout['processing_fee'], 2) . "\n";
-        echo "Net Amount: $" . number_format($payout['net_amount'], 2) . "\n";
-        echo "Method: " . ucfirst(str_replace('_', ' ', $payout['payout_method'])) . "\n";
+        echo "Amount: GHS " . number_format((float)($payout['amount'] ?? 0), 2) . "\n";
+        echo "Processing Fee: GHS " . number_format((float)($payout['processing_fee'] ?? 0), 2) . "\n";
+        echo "Net Amount: GHS " . number_format((float)($payout['net_amount'] ?? (($payout['amount'] ?? 0) - ($payout['processing_fee'] ?? 0))), 2) . "\n";
+        echo "Method: " . $methodLabel . "\n";
+        foreach ($methodLines as $line) {
+            echo "  - " . $line . "\n";
+        }
         echo "Status: " . ucfirst($payout['status']) . "\n";
-        echo "Requested: " . date('F j, Y g:i A', strtotime($payout['requested_at'])) . "\n";
-        echo "Processed: " . date('F j, Y g:i A', strtotime($payout['processed_at'])) . "\n";
+        if (!empty($payout['provider_reference'])) {
+            echo "Provider Reference: " . $payout['provider_reference'] . "\n";
+        }
+        echo "Requested: " . ($requestedAt ? date('F j, Y g:i A', strtotime($requestedAt)) : 'N/A') . "\n";
+        echo "Processed: " . ($processedAt ? date('F j, Y g:i A', strtotime($processedAt)) : 'N/A') . "\n";
         echo "\nThis receipt confirms the successful payout processing.\n";
         echo "Generated on: " . date('F j, Y g:i A') . "\n";
         echo "\nThank you for using SmartCast!\n";
+    }
+
+    private function formatReceiptMethodDetails($methodType, array $details)
+    {
+        switch ($methodType) {
+            case 'bank_transfer':
+                return [
+                    'Account: ' . (!empty($details['account_number']) ? ('****' . substr((string)$details['account_number'], -4)) : 'N/A'),
+                    'Bank: ' . ($details['bank_name'] ?? 'N/A'),
+                    'Account Name: ' . ($details['account_name'] ?? 'N/A')
+                ];
+
+            case 'mobile_money':
+                return [
+                    'Phone: ' . (!empty($details['phone_number']) ? ('****' . substr((string)$details['phone_number'], -4)) : 'N/A'),
+                    'Provider: ' . ($details['provider'] ?? 'N/A'),
+                    'Account Name: ' . ($details['account_name'] ?? 'N/A')
+                ];
+
+            case 'paypal':
+                return [
+                    'Email: ' . ($details['email'] ?? 'N/A')
+                ];
+
+            case 'stripe':
+                return [
+                    'Account ID: ' . (!empty($details['account_id']) ? ('****' . substr((string)$details['account_id'], -4)) : 'N/A')
+                ];
+
+            default:
+                return ['Details: Payment method configured'];
+        }
     }
 }

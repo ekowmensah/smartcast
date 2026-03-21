@@ -209,4 +209,15 @@ abstract class BaseController
             throw new \Exception('Failed to upload file');
         }
     }
+    
+    /**
+     * Check if the request is an API request
+     */
+    protected function isApiRequest()
+    {
+        return isset($_SERVER['HTTP_ACCEPT']) && 
+               strpos($_SERVER['HTTP_ACCEPT'], 'application/json') !== false ||
+               isset($_SERVER['HTTP_X_REQUESTED_WITH']) && 
+               strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest';
+    }
 }
