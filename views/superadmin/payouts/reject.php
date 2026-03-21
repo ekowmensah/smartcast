@@ -1,5 +1,7 @@
 <?php 
-$content = ob_start(); 
+$content = ob_start();
+if (!isset($_SESSION['csrf_token'])) { $_SESSION['csrf_token'] = bin2hex(random_bytes(32)); }
+$csrf_field = '<input type="hidden" name="_csrf_token" value="' . htmlspecialchars($_SESSION['csrf_token']) . '">';
 ?>
 
 <!-- Payout Rejection Form -->
@@ -36,7 +38,7 @@ $content = ob_start();
                             </tr>
                             <tr>
                                 <td class="fw-bold">Requested Date:</td>
-                                <td><?= $payout['requested_at'] ? date('F j, Y g:i A', strtotime($payout['requested_at'])) : 'Not available' ?></td>
+                                <td><?= $payout['created_at'] ? date('F j, Y g:i A', strtotime($payout['created_at'])) : 'Not available' ?></td>
                             </tr>
                         </table>
                     </div>
@@ -82,6 +84,7 @@ $content = ob_start();
             </div>
             <div class="card-body">
                 <form method="POST" action="<?= SUPERADMIN_URL ?>/payouts/process-rejection/<?= $payout['id'] ?>">
+                    <?= $csrf_field ?>
                     <div class="mb-4">
                         <label for="reason" class="form-label">
                             <strong>Reason for Rejection <span class="text-danger">*</span></strong>
@@ -123,7 +126,7 @@ $content = ob_start();
                         </h6>
                         <ul class="mb-0">
                             <li>The payout status will be changed to "Rejected"</li>
-                            <li>The funds ($<?= number_format($payout['amount'], 2) ?>) will be returned to the organizer's available balance</li>
+                            <li>The funds (GH₵<?= number_format($payout['amount'], 2) ?>) will be returned to the organizer's available balance</li>
                             <li>The organizer will be notified of the rejection with your reason</li>
                             <li>The organizer can submit a new payout request after addressing the issues</li>
                         </ul>

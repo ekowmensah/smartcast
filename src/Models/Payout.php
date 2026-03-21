@@ -9,11 +9,10 @@ class Payout extends BaseModel
 {
     protected $table = 'payouts';
     protected $fillable = [
-        'tenant_id', 'payout_id', 'amount', 'processing_fee', 'net_amount', 
+        'tenant_id', 'initiated_by', 'payout_id', 'amount', 'processing_fee', 'net_amount', 
         'payout_method', 'payout_method_id', 'payout_type', 'recipient_details',
         'status', 'provider_reference', 'failure_reason', 'processed_at',
-        'requested_at', 'approved_at', 'approved_by', 'admin_notes',
-        'rejected_at', 'rejected_by', 'rejection_reason'
+        'approved_at', 'approved_by'
     ];
     
     const STATUS_PENDING = 'pending';           // Organizer requested, waiting for admin approval
@@ -57,12 +56,11 @@ class Payout extends BaseModel
             'amount' => $amount,
             'payout_method' => $method,
             'recipient_details' => json_encode($recipientDetails),
-            'status' => self::STATUS_PENDING,
-            'requested_at' => date('Y-m-d H:i:s')
+            'status' => self::STATUS_PENDING
         ]);
         
-        // Reserve the amount from available balance
-        $balanceModel->processPayout($tenantId, $amount);
+        // Reserve the amount from available balance (move available → pending)
+        $balanceModel->reserveForPayout($tenantId, $amount);
         
         return $id;
     }
@@ -82,8 +80,7 @@ class Payout extends BaseModel
         $this->update($payoutId, [
             'status' => self::STATUS_APPROVED,
             'approved_by' => $adminId,
-            'approved_at' => date('Y-m-d H:i:s'),
-            'admin_notes' => $notes
+            'approved_at' => date('Y-m-d H:i:s')
         ]);
         
         return true;
@@ -103,9 +100,9 @@ class Payout extends BaseModel
         // Update status to rejected
         $this->update($payoutId, [
             'status' => self::STATUS_REJECTED,
-            'rejected_by' => $adminId,
-            'rejected_at' => date('Y-m-d H:i:s'),
-            'rejection_reason' => $reason
+            'approved_by' => $adminId,
+            'processed_at' => date('Y-m-d H:i:s'),
+            'failure_reason' => $reason
         ]);
         
         // Restore balance to tenant (move from pending back to available)
@@ -280,7 +277,7 @@ class Payout extends BaseModel
             'status' => self::STATUS_APPROVED,
             'processed_at' => null,
             'provider_reference' => null,
-            'admin_notes' => "Reversed by admin: $reason"
+            'failure_reason' => "Reversed by admin: $reason"
         ]);
         
         // Move balance from total_paid back to pending
@@ -306,7 +303,7 @@ class Payout extends BaseModel
             'status' => self::STATUS_PENDING,
             'approved_by' => null,
             'approved_at' => null,
-            'admin_notes' => "Reversed by admin: $reason"
+            'failure_reason' => "Reversed by admin: $reason"
         ]);
         
         // Balance stays in pending (no balance change needed)
@@ -361,7 +358,7 @@ class Payout extends BaseModel
             INNER JOIN tenants t ON p.tenant_id = t.id
             LEFT JOIN payout_methods pm ON p.payout_method_id = pm.id
             WHERE p.status = 'pending'
-            ORDER BY p.requested_at ASC
+            ORDER BY p.created_at ASC
         ";
         
         return $this->db->select($sql);
@@ -401,6 +398,7 @@ class Payout extends BaseModel
                 SUM(CASE WHEN status = 'pending' THEN amount ELSE 0 END) as pending_approval,
                 SUM(CASE WHEN status = 'approved' THEN amount ELSE 0 END) as approved_pending,
                 SUM(CASE WHEN status = 'processing' THEN amount ELSE 0 END) as processing_amount,
+                COUNT(CASE WHEN status = 'processing' THEN 1 END) as processing_count,
                 COUNT(CASE WHEN status = 'paid' AND MONTH(processed_at) = MONTH(NOW()) AND YEAR(processed_at) = YEAR(NOW()) THEN 1 END) as this_month_count,
                 COUNT(CASE WHEN status = 'pending' THEN 1 END) as pending_count,
                 AVG(CASE WHEN status = 'paid' THEN amount ELSE NULL END) as avg_payout
@@ -419,6 +417,7 @@ class Payout extends BaseModel
             SELECT 
                 p.*,
                 t.name as tenant_name,
+                t.email as tenant_email,
                 pm.method_name,
                 pm.method_type
             FROM payouts p

@@ -303,7 +303,7 @@ class Application
             $router->post('/ussd/assign', 'UssdManagementController@assignUssdCode');
             $router->post('/ussd/revoke', 'UssdManagementController@revokeUssdCode');
             $router->post('/ussd/toggle', 'UssdManagementController@toggleUssdStatus');
-            $router->get('/payouts/process/{id}', 'SuperAdmin\\PayoutController@process');
+            $router->post('/payouts/process/{id}', 'SuperAdmin\\PayoutController@process');
             $router->get('/payouts/details/{id}', 'SuperAdmin\\PayoutController@details');
             $router->get('/payouts/{id}/receipt', 'SuperAdmin\\PayoutController@downloadReceipt');
             $router->get('/payouts/history', 'SuperAdmin\\PayoutController@history');

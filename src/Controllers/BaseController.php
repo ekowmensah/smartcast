@@ -82,6 +82,21 @@ abstract class BaseController
             $this->redirect('/login');
         }
     }
+    
+    /**
+     * Validate CSRF token on POST requests
+     * Returns true if valid, redirects back with error if invalid
+     */
+    protected function validateCsrf($redirectUrl = null)
+    {
+        $token = $_POST['_csrf_token'] ?? '';
+        if (!$this->session->validateCsrfToken($token)) {
+            $url = $redirectUrl ?? ($_SERVER['HTTP_REFERER'] ?? '/');
+            $this->redirect($url, 'Invalid or expired form submission. Please try again.', 'error');
+            return false;
+        }
+        return true;
+    }
     protected function requireRole($roles)
     {
         $this->requireAuth();

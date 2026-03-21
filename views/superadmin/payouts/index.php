@@ -1,5 +1,8 @@
 <?php 
-$content = ob_start(); 
+$content = ob_start();
+if (!isset($_SESSION['csrf_token'])) { $_SESSION['csrf_token'] = bin2hex(random_bytes(32)); }
+$csrf_field = '<input type="hidden" name="_csrf_token" value="' . htmlspecialchars($_SESSION['csrf_token']) . '">';
+$csrf_token_value = htmlspecialchars($_SESSION['csrf_token']);
 ?>
 
 <!-- Super Admin Payout Management Dashboard -->
@@ -17,11 +20,11 @@ $content = ob_start();
                 <div class="row">
                     <div class="col-md-2">
                         <div class="text-center">
-                            <div class="h4 text-warning mb-1">
+                            <div class="h4 text-warning mb-1" id="stat-pending-count">
                                 <?= $stats['pending_count'] ?? 0 ?>
                             </div>
                             <div class="text-muted small">Pending Approval</div>
-                            <div class="h4 text-warning mb-1">
+                            <div class="h4 text-warning mb-1" id="stat-pending-amount">
                                 GH₵<?= number_format($stats['pending_approval'] ?? 0, 2) ?>
                             </div>
                         </div>
@@ -32,14 +35,14 @@ $content = ob_start();
                                 <?= count($approved_payouts ?? []) ?>
                             </div>
                             <div class="text-muted small">Approved</div>
-                            <div class="text-info small fw-bold">
+                            <div class="text-info small fw-bold" id="stat-approved-amount">
                                 GH₵<?= number_format($stats['approved_pending'] ?? 0, 2) ?>
                             </div>
                         </div>
                     </div>
                     <div class="col-md-2">
                         <div class="text-center">
-                            <div class="h4 text-primary mb-1">
+                            <div class="h4 text-primary mb-1" id="stat-processing-count">
                                 <?= $stats['processing_count'] ?? 0 ?>
                             </div>
                             <div class="text-muted small">Processing</div>
@@ -50,7 +53,7 @@ $content = ob_start();
                     </div>
                     <div class="col-md-2">
                         <div class="text-center">
-                            <div class="h4 text-success mb-1">
+                            <div class="h4 text-success mb-1" id="stat-this-month">
                                 <?= $stats['this_month_count'] ?? 0 ?>
                             </div>
                             <div class="text-muted small">Paid This Month</div>
@@ -61,7 +64,7 @@ $content = ob_start();
                     </div>
                     <div class="col-md-2">
                         <div class="text-center">
-                            <div class="h4 text-secondary mb-1">
+                            <div class="h4 text-secondary mb-1" id="stat-avg-payout">
                                 GH₵<?= number_format($stats['avg_payout'] ?? 0, 2) ?>
                             </div>
                             <div class="text-muted small">Average Payout</div>
@@ -69,7 +72,7 @@ $content = ob_start();
                     </div>
                     <div class="col-md-2">
                         <div class="text-center">
-                            <div class="h4 text-dark mb-1">
+                            <div class="h4 text-dark mb-1" id="stat-total-volume">
                                 GH₵<?= number_format(($stats['total_paid'] ?? 0) + ($stats['pending_approval'] ?? 0) + ($stats['approved_pending'] ?? 0), 2) ?>
                             </div>
                             <div class="text-muted small">Total Volume</div>
@@ -143,8 +146,8 @@ $content = ob_start();
                                     </td>
                                     <td>
                                         <small class="text-muted">
-                                            <?= $payout['requested_at'] ? date('M j, Y', strtotime($payout['requested_at'])) : 'Not available' ?>
-                                            <br><?= $payout['requested_at'] ? date('g:i A', strtotime($payout['requested_at'])) : '' ?>
+                                            <?= $payout['created_at'] ? date('M j, Y', strtotime($payout['created_at'])) : 'Not available' ?>
+                                            <br><?= $payout['created_at'] ? date('g:i A', strtotime($payout['created_at'])) : '' ?>
                                         </small>
                                     </td>
                                     <td>
@@ -392,6 +395,7 @@ $content = ob_start();
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <form method="POST" action="<?= SUPERADMIN_URL ?>/payouts/bulk-approve">
+                <?= $csrf_field ?>
                 <div class="modal-body">
                     <div class="mb-3">
                         <label class="form-label">Select Payouts to Approve:</label>
@@ -402,8 +406,8 @@ $content = ob_start();
                                        value="<?= $payout['id'] ?>" id="payout_<?= $payout['id'] ?>">
                                 <label class="form-check-label" for="payout_<?= $payout['id'] ?>">
                                     <strong><?= htmlspecialchars($payout['tenant_name']) ?></strong> - 
-                                    $<?= number_format($payout['amount'], 2) ?>
-                                    <small class="text-muted">(<?= $payout['requested_at'] ? date('M j', strtotime($payout['requested_at'])) : 'N/A' ?>)</small>
+                                    GH₵<?= number_format($payout['amount'], 2) ?>
+                                    <small class="text-muted">(<?= $payout['created_at'] ? date('M j', strtotime($payout['created_at'])) : 'N/A' ?>)</small>
                                 </label>
                             </div>
                             <?php endforeach; ?>
@@ -427,6 +431,16 @@ $content = ob_start();
 </div>
 
 <script>
+const CSRF_TOKEN = '<?= $csrf_token_value ?>';
+
+function addCsrfToForm(form) {
+    const input = document.createElement('input');
+    input.type = 'hidden';
+    input.name = '_csrf_token';
+    input.value = CSRF_TOKEN;
+    form.appendChild(input);
+}
+
 function showBulkApprovalModal() {
     new bootstrap.Modal(document.getElementById('bulkApprovalModal')).show();
 }
@@ -449,6 +463,7 @@ function quickApprove(payoutId) {
         notesInput.value = 'Quick approval from dashboard';
         form.appendChild(notesInput);
         
+        addCsrfToForm(form);
         document.body.appendChild(form);
         form.submit();
     }
@@ -473,6 +488,7 @@ function quickReject(payoutId) {
         reasonInput.value = reason.trim();
         form.appendChild(reasonInput);
         
+        addCsrfToForm(form);
         document.body.appendChild(form);
         form.submit();
     }
@@ -480,14 +496,29 @@ function quickReject(payoutId) {
 
 function processSingle(payoutId) {
     if (confirm('Are you sure you want to process this payout now?')) {
-        window.location.href = `<?= SUPERADMIN_URL ?>/payouts/process/${payoutId}`;
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = `<?= SUPERADMIN_URL ?>/payouts/process/${payoutId}`;
+        addCsrfToForm(form);
+        document.body.appendChild(form);
+        form.submit();
     }
 }
 
 function processBatch() {
-    if (confirm('Are you sure you want to process all approved payouts?')) {
-        // Implementation for batch processing
-        alert('Batch processing feature will be implemented');
+    const approvedIds = <?= json_encode(array_column($approved_payouts ?? [], 'id')) ?>;
+    if (approvedIds.length === 0) {
+        alert('No approved payouts to process.');
+        return;
+    }
+    if (confirm(`Are you sure you want to process all ${approvedIds.length} approved payout(s)?`)) {
+        // Process first one, then redirect will happen
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = `<?= SUPERADMIN_URL ?>/payouts/process/${approvedIds[0]}`;
+        addCsrfToForm(form);
+        document.body.appendChild(form);
+        form.submit();
     }
 }
 
@@ -496,12 +527,31 @@ function downloadPayoutReceipt(payoutId) {
     window.open(`<?= SUPERADMIN_URL ?>/payouts/${payoutId}/receipt`, '_blank');
 }
 
-// Auto-refresh every 30 seconds for real-time updates
+// Lightweight AJAX polling - update stats without full page reload
 setInterval(function() {
-    // Only refresh if user is still on the page and not interacting
-    if (document.visibilityState === 'visible' && !document.querySelector('.modal.show')) {
-        location.reload();
-    }
+    if (document.visibilityState !== 'visible' || document.querySelector('.modal.show')) return;
+    
+    fetch(`<?= SUPERADMIN_URL ?>/api/payouts/stats`)
+        .then(r => r.json())
+        .then(data => {
+            if (!data.success || !data.stats) return;
+            const s = data.stats;
+            // Update stat card values if elements exist
+            const updates = {
+                'stat-pending-count': s.pending_count ?? 0,
+                'stat-pending-amount': 'GH₵' + Number(s.pending_approval ?? 0).toLocaleString(undefined, {minimumFractionDigits: 2}),
+                'stat-approved-amount': 'GH₵' + Number(s.approved_pending ?? 0).toLocaleString(undefined, {minimumFractionDigits: 2}),
+                'stat-processing-count': s.processing_count ?? 0,
+                'stat-this-month': s.this_month_count ?? 0,
+                'stat-avg-payout': 'GH₵' + Number(s.avg_payout ?? 0).toLocaleString(undefined, {minimumFractionDigits: 2}),
+                'stat-total-volume': 'GH₵' + Number(s.total_paid ?? 0).toLocaleString(undefined, {minimumFractionDigits: 2})
+            };
+            for (const [id, val] of Object.entries(updates)) {
+                const el = document.getElementById(id);
+                if (el) el.textContent = val;
+            }
+        })
+        .catch(() => {}); // Silently ignore network errors
 }, 30000);
 </script>
 

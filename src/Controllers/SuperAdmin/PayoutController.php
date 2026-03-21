@@ -131,6 +131,8 @@ class PayoutController extends BaseController
      */
     public function processApproval($payoutId)
     {
+        $this->validateCsrf(SUPERADMIN_URL . '/payouts/approve/' . $payoutId);
+        
         try {
             $action = $_POST['action'] ?? '';
             $notes = trim($_POST['notes'] ?? '');
@@ -173,6 +175,8 @@ class PayoutController extends BaseController
      */
     public function process($payoutId)
     {
+        $this->validateCsrf(SUPERADMIN_URL . '/payouts');
+        
         try {
             $result = $this->payoutModel->processPayout($payoutId);
             
@@ -203,6 +207,8 @@ class PayoutController extends BaseController
             $this->redirect(SUPERADMIN_URL . '/payouts/pending', 'Invalid request', 'error');
             return;
         }
+        
+        $this->validateCsrf(SUPERADMIN_URL . '/payouts');
         
         try {
             $payoutIds = $_POST['payout_ids'] ?? [];
@@ -341,6 +347,8 @@ class PayoutController extends BaseController
      */
     public function processRejection($payoutId)
     {
+        $this->validateCsrf(SUPERADMIN_URL . '/payouts/reject/' . $payoutId);
+        
         try {
             $reason = trim($_POST['reason'] ?? '');
             $adminId = $this->session->getUserId();
@@ -400,6 +408,8 @@ class PayoutController extends BaseController
      */
     public function processReverseProcessed($payoutId)
     {
+        $this->validateCsrf(SUPERADMIN_URL . '/payouts/reverse-processed/' . $payoutId);
+        
         try {
             $reason = trim($_POST['reason'] ?? '');
             $adminId = $this->session->getUserId();
@@ -459,6 +469,8 @@ class PayoutController extends BaseController
      */
     public function processReverseApproved($payoutId)
     {
+        $this->validateCsrf(SUPERADMIN_URL . '/payouts/reverse-approved/' . $payoutId);
+        
         try {
             $reason = trim($_POST['reason'] ?? '');
             $adminId = $this->session->getUserId();
@@ -510,10 +522,17 @@ class PayoutController extends BaseController
     }
     
     /**
-     * Debug payout methods for a tenant
+     * Debug payout methods for a tenant (only available in debug mode)
      */
     public function debugPayoutMethods($payoutId)
     {
+        // Only allow in debug mode
+        $debugEnabled = defined('APP_DEBUG') ? APP_DEBUG : (getenv('APP_DEBUG') === 'true');
+        if (!$debugEnabled) {
+            $this->redirect(SUPERADMIN_URL . '/payouts', 'Debug mode is not enabled', 'error');
+            return;
+        }
+        
         try {
             $payout = $this->payoutModel->find($payoutId);
             if (!$payout) {
@@ -523,22 +542,22 @@ class PayoutController extends BaseController
             
             $payoutMethodModel = new \SmartCast\Models\PayoutMethod();
             
-            echo "<h3>Debug Info for Payout ID: $payoutId</h3>";
+            echo "<h3>Debug Info for Payout ID: " . htmlspecialchars($payoutId) . "</h3>";
             echo "<h4>Payout Data:</h4>";
-            echo "<pre>" . json_encode($payout, JSON_PRETTY_PRINT) . "</pre>";
+            echo "<pre>" . htmlspecialchars(json_encode($payout, JSON_PRETTY_PRINT)) . "</pre>";
             
             echo "<h4>All Payout Methods for Tenant {$payout['tenant_id']}:</h4>";
             $allMethods = $payoutMethodModel->getMethodsByTenant($payout['tenant_id'], false);
-            echo "<pre>" . json_encode($allMethods, JSON_PRETTY_PRINT) . "</pre>";
+            echo "<pre>" . htmlspecialchars(json_encode($allMethods, JSON_PRETTY_PRINT)) . "</pre>";
             
             echo "<h4>Default Payout Method:</h4>";
             $defaultMethod = $payoutMethodModel->getDefaultMethod($payout['tenant_id']);
-            echo "<pre>" . json_encode($defaultMethod, JSON_PRETTY_PRINT) . "</pre>";
+            echo "<pre>" . htmlspecialchars(json_encode($defaultMethod, JSON_PRETTY_PRINT)) . "</pre>";
             
             if (!empty($payout['payout_method_id'])) {
                 echo "<h4>Payout Method by ID ({$payout['payout_method_id']}):</h4>";
                 $methodById = $payoutMethodModel->find($payout['payout_method_id']);
-                echo "<pre>" . json_encode($methodById, JSON_PRETTY_PRINT) . "</pre>";
+                echo "<pre>" . htmlspecialchars(json_encode($methodById, JSON_PRETTY_PRINT)) . "</pre>";
             }
             
             // Test fee calculation
@@ -546,13 +565,13 @@ class PayoutController extends BaseController
             echo "<h4>Fee Calculation Test:</h4>";
             if ($defaultMethod) {
                 $testFee = $payoutService->recalculateProcessingFee($payoutId);
-                echo "<pre>" . json_encode($testFee, JSON_PRETTY_PRINT) . "</pre>";
+                echo "<pre>" . htmlspecialchars(json_encode($testFee, JSON_PRETTY_PRINT)) . "</pre>";
             } else {
                 echo "No default method found for fee calculation";
             }
             
         } catch (\Exception $e) {
-            echo "Error: " . $e->getMessage();
+            echo "Error: " . htmlspecialchars($e->getMessage());
         }
         exit;
     }
@@ -585,8 +604,44 @@ class PayoutController extends BaseController
     public function history()
     {
         try {
-            // Get all payouts with tenant details
-            $payouts = $this->payoutModel->findAll([], 'created_at DESC');
+            $page = max(1, intval($_GET['page'] ?? 1));
+            $perPage = 25;
+            $offset = ($page - 1) * $perPage;
+            $statusFilter = $_GET['status'] ?? '';
+            $search = trim($_GET['search'] ?? '');
+            
+            $db = new \SmartCast\Core\Database();
+            
+            // Build WHERE clause
+            $where = '1=1';
+            $params = [];
+            
+            if ($statusFilter && in_array($statusFilter, ['pending', 'approved', 'processing', 'paid', 'failed', 'rejected', 'cancelled'])) {
+                $where .= ' AND p.status = :status';
+                $params['status'] = $statusFilter;
+            }
+            
+            if ($search) {
+                $where .= ' AND (p.payout_id LIKE :search OR t.name LIKE :search2)';
+                $params['search'] = "%{$search}%";
+                $params['search2'] = "%{$search}%";
+            }
+            
+            // Get total count
+            $countSql = "SELECT COUNT(*) as total FROM payouts p 
+                         INNER JOIN tenants t ON p.tenant_id = t.id 
+                         WHERE {$where}";
+            $total = $db->selectOne($countSql, $params)['total'] ?? 0;
+            $totalPages = max(1, ceil($total / $perPage));
+            
+            // Get paginated payouts with tenant details
+            $sql = "SELECT p.*, t.name as tenant_name, t.email as tenant_email
+                    FROM payouts p 
+                    INNER JOIN tenants t ON p.tenant_id = t.id 
+                    WHERE {$where}
+                    ORDER BY p.created_at DESC 
+                    LIMIT {$perPage} OFFSET {$offset}";
+            $payouts = $db->select($sql, $params);
             
             $this->view('superadmin/payouts/history', [
                 'title' => 'Payout History',
@@ -595,7 +650,13 @@ class PayoutController extends BaseController
                     ['title' => 'Payouts', 'url' => SUPERADMIN_URL . '/payouts'],
                     ['title' => 'History']
                 ],
-                'payouts' => $payouts
+                'payouts' => $payouts,
+                'current_page' => $page,
+                'total_pages' => $totalPages,
+                'total_records' => $total,
+                'per_page' => $perPage,
+                'status_filter' => $statusFilter,
+                'search' => $search
             ]);
             
         } catch (\Exception $e) {
@@ -609,27 +670,33 @@ class PayoutController extends BaseController
      */
     private function generatePayoutReceipt($payout)
     {
-        // Set headers for PDF download
-        header('Content-Type: application/pdf');
-        header('Content-Disposition: attachment; filename="payout-receipt-' . $payout['payout_id'] . '.pdf"');
-        
-        // For now, generate a simple text receipt
-        // In production, you would use a PDF library like TCPDF or FPDF
-        header('Content-Type: text/plain');
+        header('Content-Type: text/plain; charset=utf-8');
         header('Content-Disposition: attachment; filename="payout-receipt-' . $payout['payout_id'] . '.txt"');
         
-        echo "SMARTCAST PAYOUT RECEIPT\n";
-        echo "========================\n\n";
-        echo "Payout ID: " . $payout['payout_id'] . "\n";
-        echo "Tenant: " . $payout['tenant_name'] . "\n";
-        echo "Amount: $" . number_format($payout['amount'], 2) . "\n";
-        echo "Processing Fee: $" . number_format($payout['processing_fee'], 2) . "\n";
-        echo "Net Amount: $" . number_format($payout['net_amount'], 2) . "\n";
-        echo "Method: " . ucfirst(str_replace('_', ' ', $payout['payout_method'])) . "\n";
-        echo "Status: " . ucfirst($payout['status']) . "\n";
-        echo "Processed: " . date('F j, Y g:i A', strtotime($payout['processed_at'])) . "\n";
-        echo "\nThis receipt confirms the successful payout processing.\n";
+        echo "============================================\n";
+        echo "         SMARTCAST PAYOUT RECEIPT           \n";
+        echo "============================================\n\n";
+        echo "Payout ID:      " . $payout['payout_id'] . "\n";
+        echo "Organizer:      " . $payout['tenant_name'] . "\n";
+        echo "--------------------------------------------\n";
+        echo "Amount:          GHS " . number_format($payout['amount'], 2) . "\n";
+        echo "Processing Fee:  GHS " . number_format($payout['processing_fee'] ?? 0, 2) . "\n";
+        echo "Net Amount:      GHS " . number_format($payout['net_amount'] ?? $payout['amount'], 2) . "\n";
+        echo "--------------------------------------------\n";
+        echo "Method:          " . ucfirst(str_replace('_', ' ', $payout['payout_method'])) . "\n";
+        echo "Status:          " . ucfirst($payout['status']) . "\n";
+        if (!empty($payout['provider_reference'])) {
+            echo "Reference:       " . $payout['provider_reference'] . "\n";
+        }
+        echo "Requested:       " . ($payout['created_at'] ? date('F j, Y g:i A', strtotime($payout['created_at'])) : 'N/A') . "\n";
+        if (!empty($payout['approved_at'])) {
+            echo "Approved:        " . date('F j, Y g:i A', strtotime($payout['approved_at'])) . "\n";
+        }
+        echo "Processed:       " . ($payout['processed_at'] ? date('F j, Y g:i A', strtotime($payout['processed_at'])) : 'N/A') . "\n";
+        echo "\n============================================\n";
+        echo "This receipt confirms the successful payout.\n";
         echo "Generated on: " . date('F j, Y g:i A') . "\n";
+        echo "============================================\n";
     }
     
     /**
@@ -639,13 +706,12 @@ class PayoutController extends BaseController
     {
         try {
             $db = new \SmartCast\Core\Database();
-            $stmt = $db->query("
+            return $db->selectOne("
                 SELECT t.*, sp.name as plan_name 
                 FROM tenants t 
                 LEFT JOIN subscription_plans sp ON t.current_plan_id = sp.id 
-                WHERE t.id = " . intval($tenantId)
-            );
-            return $stmt->fetch();
+                WHERE t.id = :tenant_id
+            ", ['tenant_id' => $tenantId]);
         } catch (\Exception $e) {
             error_log('Get tenant details error: ' . $e->getMessage());
             return [
@@ -671,8 +737,7 @@ class PayoutController extends BaseController
         
         try {
             $db = new \SmartCast\Core\Database();
-            $stmt = $db->query("SELECT * FROM payout_methods WHERE id = " . intval($payoutMethodId));
-            return $stmt->fetch();
+            return $db->selectOne("SELECT * FROM payout_methods WHERE id = :id", ['id' => $payoutMethodId]);
         } catch (\Exception $e) {
             error_log('Get payout method details error: ' . $e->getMessage());
             return null;
@@ -688,21 +753,21 @@ class PayoutController extends BaseController
             $db = new \SmartCast\Core\Database();
             
             // Get total events
-            $totalEvents = $db->query("SELECT COUNT(*) as count FROM events WHERE tenant_id = " . intval($tenantId))->fetch()['count'] ?? 0;
+            $totalEvents = $db->selectOne("SELECT COUNT(*) as count FROM events WHERE tenant_id = :tenant_id", ['tenant_id' => $tenantId])['count'] ?? 0;
             
             // Get total revenue
-            $totalRevenue = $db->query("
-                SELECT COALESCE(SUM(net_amount), 0) as total 
+            $totalRevenue = $db->selectOne("
+                SELECT COALESCE(SUM(net_tenant_amount), 0) as total 
                 FROM revenue_transactions 
-                WHERE tenant_id = " . intval($tenantId)
-            )->fetch()['total'] ?? 0;
+                WHERE tenant_id = :tenant_id
+            ", ['tenant_id' => $tenantId])['total'] ?? 0;
             
             // Get previous payouts count
-            $previousPayouts = $db->query("
+            $previousPayouts = $db->selectOne("
                 SELECT COUNT(*) as count 
                 FROM payouts 
-                WHERE tenant_id = " . intval($tenantId) . " AND status = 'paid'"
-            )->fetch()['count'] ?? 0;
+                WHERE tenant_id = :tenant_id AND status = 'paid'
+            ", ['tenant_id' => $tenantId])['count'] ?? 0;
             
             return [
                 'total_events' => $totalEvents,
@@ -726,14 +791,13 @@ class PayoutController extends BaseController
     {
         try {
             $db = new \SmartCast\Core\Database();
-            $stmt = $db->query("
+            return $db->select("
                 SELECT pal.*, u.name as performed_by_name 
                 FROM payout_audit_log pal 
                 LEFT JOIN users u ON pal.performed_by = u.id 
-                WHERE pal.payout_id = " . intval($payoutId) . "
+                WHERE pal.payout_id = :payout_id
                 ORDER BY pal.created_at DESC
-            ");
-            return $stmt->fetchAll();
+            ", ['payout_id' => $payoutId]);
         } catch (\Exception $e) {
             error_log('Get payout audit logs error: ' . $e->getMessage());
             return [];

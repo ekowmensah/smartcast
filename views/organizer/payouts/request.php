@@ -1,5 +1,7 @@
 <?php 
-$content = ob_start(); 
+$content = ob_start();
+if (!isset($_SESSION['csrf_token'])) { $_SESSION['csrf_token'] = bin2hex(random_bytes(32)); }
+$csrf_token_value = htmlspecialchars($_SESSION['csrf_token']);
 ?>
 
 <!-- Request Payout Form -->
@@ -17,10 +19,10 @@ $content = ob_start();
                 <div class="alert alert-info">
                     <div class="row">
                         <div class="col-md-6">
-                            <strong>Available Balance:</strong> $<?= number_format($balance['available'], 2) ?>
+                            <strong>Available Balance:</strong> GH₵<?= number_format($balance['available'], 2) ?>
                         </div>
                         <div class="col-md-6">
-                            <strong>Minimum Payout:</strong> $<?= number_format($schedule['minimum_amount'], 2) ?>
+                            <strong>Minimum Payout:</strong> GH₵<?= number_format($schedule['minimum_amount'], 2) ?>
                         </div>
                     </div>
                 </div>
@@ -36,12 +38,13 @@ $content = ob_start();
                 <?php else: ?>
                 
                 <form method="POST" id="payoutRequestForm">
+                    <input type="hidden" name="_csrf_token" value="<?= $csrf_token_value ?>">
                     <div class="row">
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="amount" class="form-label">Payout Amount *</label>
                                 <div class="input-group">
-                                    <span class="input-group-text">$</span>
+                                    <span class="input-group-text">GH₵</span>
                                     <input type="number" 
                                            class="form-control" 
                                            id="amount" 
@@ -53,7 +56,7 @@ $content = ob_start();
                                            required>
                                 </div>
                                 <div class="form-text">
-                                    Available: $<?= number_format($balance['available'], 2) ?>
+                                    Available: GH₵<?= number_format($balance['available'], 2) ?>
                                 </div>
                             </div>
                         </div>
@@ -255,11 +258,11 @@ document.addEventListener('DOMContentLoaded', function() {
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
-                    document.getElementById('requestedAmount').textContent = '$' + data.amount.toFixed(2);
-                    document.getElementById('processingFee').textContent = '$' + data.processing_fee.toFixed(2);
-                    document.getElementById('netAmount').textContent = '$' + data.net_amount.toFixed(2);
+                    document.getElementById('requestedAmount').textContent = 'GH₵' + data.amount.toFixed(2);
+                    document.getElementById('processingFee').textContent = 'GH₵' + data.processing_fee.toFixed(2);
+                    document.getElementById('netAmount').textContent = 'GH₵' + data.net_amount.toFixed(2);
                     document.getElementById('feeDetails').textContent = 
-                        `Processing fee: ${data.fee_percentage}% + $${data.fee_fixed.toFixed(2)}`;
+                        `Processing fee: ${data.fee_percentage}% + GH₵${data.fee_fixed.toFixed(2)}`;
                     
                     feeCalculation.style.display = 'block';
                 } else {

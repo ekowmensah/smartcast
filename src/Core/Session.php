@@ -92,4 +92,35 @@ class Session
         $role = $this->get('user_role') ?? $this->get('role');
         return in_array($role, ['platform_admin', 'admin']);
     }
+    
+    /**
+     * Generate or retrieve CSRF token
+     */
+    public function getCsrfToken()
+    {
+        if (!$this->has('csrf_token')) {
+            $this->set('csrf_token', bin2hex(random_bytes(32)));
+        }
+        return $this->get('csrf_token');
+    }
+    
+    /**
+     * Validate CSRF token from request
+     */
+    public function validateCsrfToken($token)
+    {
+        $sessionToken = $this->get('csrf_token');
+        if (!$sessionToken || !$token) {
+            return false;
+        }
+        return hash_equals($sessionToken, $token);
+    }
+    
+    /**
+     * Generate hidden input HTML for CSRF token
+     */
+    public function csrfField()
+    {
+        return '<input type="hidden" name="_csrf_token" value="' . htmlspecialchars($this->getCsrfToken()) . '">';
+    }
 }

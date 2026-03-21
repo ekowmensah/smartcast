@@ -1,5 +1,7 @@
 <?php 
-$content = ob_start(); 
+$content = ob_start();
+if (!isset($_SESSION['csrf_token'])) { $_SESSION['csrf_token'] = bin2hex(random_bytes(32)); }
+$csrf_field = '<input type="hidden" name="_csrf_token" value="' . htmlspecialchars($_SESSION['csrf_token']) . '">';
 ?>
 
 <!-- Reverse Processed Payout Form -->
@@ -82,6 +84,7 @@ $content = ob_start();
             </div>
             <div class="card-body">
                 <form method="POST" action="<?= SUPERADMIN_URL ?>/payouts/reverse-processed/<?= $payout['id'] ?>">
+                    <?= $csrf_field ?>
                     <div class="mb-4">
                         <label for="reason" class="form-label">
                             <strong>Reason for Reversal <span class="text-danger">*</span></strong>

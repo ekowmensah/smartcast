@@ -1,5 +1,7 @@
 <?php 
-$content = ob_start(); 
+$content = ob_start();
+if (!isset($_SESSION['csrf_token'])) { $_SESSION['csrf_token'] = bin2hex(random_bytes(32)); }
+$csrf_field = '<input type="hidden" name="_csrf_token" value="' . htmlspecialchars($_SESSION['csrf_token']) . '">';
 ?>
 
 <!-- Payout Approval Review -->
@@ -23,7 +25,7 @@ $content = ob_start();
                             </tr>
                             <tr>
                                 <td class="fw-bold">Amount Requested:</td>
-                                <td class="h5 text-primary">GH₵<?= number_format($balance['pending'], 2) ?></td>
+                                <td class="h5 text-primary">GH₵<?= number_format($payout['amount'], 2) ?></td>
                             </tr>
                             <tr>
                                 <td class="fw-bold">Processing Fee:</td>
@@ -43,7 +45,7 @@ $content = ob_start();
                             </tr>
                             <tr>
                                 <td class="fw-bold">Requested Date:</td>
-                                <td><?= $payout['requested_at'] ? date('F j, Y g:i A', strtotime($payout['requested_at'])) : 'Not available' ?></td>
+                                <td><?= $payout['created_at'] ? date('F j, Y g:i A', strtotime($payout['created_at'])) : 'Not available' ?></td>
                             </tr>
                         </table>
                     </div>
@@ -279,6 +281,7 @@ $content = ob_start();
             </div>
             <div class="card-body">
                 <form method="POST" action="<?= SUPERADMIN_URL ?>/payouts/process-approval/<?= $payout['id'] ?>">
+                    <?= $csrf_field ?>
                     <div class="mb-3">
                         <label class="form-label">Decision</label>
                         <div class="form-check">
