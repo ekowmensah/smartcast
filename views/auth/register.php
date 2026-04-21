@@ -29,7 +29,7 @@
             <div class="col-lg-7 d-none d-lg-flex d-xl-none auth-left-panel">
                 <div class="auth-content">
                     <div class="auth-brand mb-5">
-                        <img src="<?= APP_URL ?>/logo1.png" alt="SmartCast Logo" class="auth-logo-img">
+                        <img src="<?= APP_URL ?>/logo1.png" alt="BaronCast Logo" class="auth-logo-img">
                         <h1 class="auth-brand-text"><?= APP_NAME ?></h1>
                         <p class="auth-tagline">Ghana's Leading Digital Voting Platform</p>
                     </div>
@@ -90,20 +90,20 @@
                 <div class="auth-form-container auth-form-container-wide">
                     <!-- Mobile Logo -->
                     <div class="d-lg-none text-center mb-4">
-                        <img src="<?= APP_URL ?>/logo1.png" alt="SmartCast Logo" class="mobile-logo">
+                        <img src="<?= APP_URL ?>/logo1.png" alt="BaronCast Logo" class="mobile-logo">
                         <h2 class="mobile-brand-text mt-2"><?= APP_NAME ?></h2>
                     </div>
 
                     <!-- Desktop Logo for Large Screens -->
                     <div class="d-none d-xl-block text-center mb-4">
-                        <img src="<?= APP_URL ?>/logo1.png" alt="SmartCast Logo" class="desktop-header-logo">
-                        <h2 class="desktop-header-title mt-3">SmartCast</h2>
+                        <img src="<?= APP_URL ?>/logo1.png" alt="BaronCast Logo" class="desktop-header-logo">
+                        <h2 class="desktop-header-title mt-3">BaronCast</h2>
                     </div>
 
                     <div class="auth-form-card">
                         <div class="auth-form-header">
                             <h3 class="auth-form-title">Create Account</h3>
-                            <p class="auth-form-subtitle">Join SmartCast and start managing your voting events</p>
+                            <p class="auth-form-subtitle">Join BaronCast and start managing your voting events</p>
                         </div>
 
                         <?php if (isset($error)): ?>

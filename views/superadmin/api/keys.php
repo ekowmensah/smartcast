@@ -110,7 +110,7 @@
                             'id' => 1,
                             'name' => 'Mobile App Key',
                             'key' => 'sk_live_abc123...',
-                            'client' => 'SmartCast Mobile',
+                            'client' => 'BaronCast Mobile',
                             'permissions' => ['read', 'write'],
                             'usage' => 1250,
                             'status' => 'active',
@@ -227,7 +227,7 @@
                     
                     <div class="mb-3">
                         <label for="clientName" class="form-label">Client/Application Name</label>
-                        <input type="text" class="form-control" id="clientName" name="client" required placeholder="e.g., SmartCast Mobile App">
+                        <input type="text" class="form-control" id="clientName" name="client" required placeholder="e.g., BaronCast Mobile App">
                     </div>
                     
                     <div class="mb-3">

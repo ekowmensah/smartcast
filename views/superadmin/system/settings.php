@@ -56,7 +56,7 @@
                                 <div class="col-md-6">
                                     <div class="mb-3">
                                         <label for="platformName" class="form-label">Platform Name</label>
-                                        <input type="text" class="form-control" id="platformName" name="platform_name" value="<?= $settings['platform_name'] ?? 'SmartCast' ?>">
+                                        <input type="text" class="form-control" id="platformName" name="platform_name" value="<?= $settings['platform_name'] ?? 'BaronCast' ?>">
                                     </div>
                                 </div>
                                 <div class="col-md-6">

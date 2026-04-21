@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-url" content="<?= APP_URL ?>">
-    <title><?= $title ?? 'SmartCast' ?> - <?= APP_NAME ?></title>
+    <title><?= $title ?? 'BaronCast' ?> - <?= APP_NAME ?></title>
     
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="<?= APP_URL ?>/public/assets/images/favicon.svg">
@@ -16,13 +16,13 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     
     <!-- Enhanced SEO Meta Tags -->
-    <meta name="description" content="<?= $seo_description ?? 'SmartCast - Ghana\'s leading digital voting platform. Secure online voting for events, competitions, talent shows, and elections with MTN, Vodafone, AirtelTigo mobile money integration.' ?>">
+    <meta name="description" content="<?= $seo_description ?? 'BaronCast - Ghana\'s leading digital voting platform. Secure online voting for events, competitions, talent shows, and elections with MTN, Vodafone, AirtelTigo mobile money integration.' ?>">
     <meta name="keywords" content="<?= $seo_keywords ?? 'digital voting Ghana, online voting platform, mobile money voting, MTN mobile money, Vodafone Cash, AirtelTigo Money, talent show voting, competition voting, secure voting system' ?>">
-    <meta name="author" content="SmartCast Ghana">
+    <meta name="author" content="BaronCast">
     <meta name="robots" content="index, follow">
     
     <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="<?= $og_title ?? ($title ?? 'SmartCast') . ' - Ghana\'s #1 Digital Voting Platform' ?>">
+    <meta property="og:title" content="<?= $og_title ?? ($title ?? 'BaronCast') . ' - Ghana\'s #1 Digital Voting Platform' ?>">
     <meta property="og:description" content="<?= $og_description ?? 'Vote securely with mobile money! MTN, Vodafone, AirtelTigo supported. Real-time results, SMS receipts, fraud prevention.' ?>">
     <meta property="og:image" content="<?= $og_image ?? APP_URL . '/logo1.png' ?>">
     <meta property="og:url" content="<?= $canonical_url ?? APP_URL . $_SERVER['REQUEST_URI'] ?>">
@@ -30,7 +30,7 @@
     
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="<?= $twitter_title ?? ($title ?? 'SmartCast') . ' - Ghana Digital Voting Platform' ?>">
+    <meta name="twitter:title" content="<?= $twitter_title ?? ($title ?? 'BaronCast') . ' - Ghana Digital Voting Platform' ?>">
     <meta name="twitter:description" content="<?= $twitter_description ?? 'Secure mobile money voting in Ghana 🇬🇭 MTN • Vodafone • AirtelTigo supported. Real-time results, SMS receipts.' ?>">
     <meta name="twitter:image" content="<?= $twitter_image ?? APP_URL . '/logo1.png' ?>">
     
@@ -524,7 +524,7 @@
         <div class="header-container">
             <!-- Brand Section -->
             <a href="<?= PUBLIC_URL ?>" class="brand-section">
-                <img src="<?= APP_URL ?>/logo1.png" alt="SmartCast Logo" class="brand-logo">
+                <img src="<?= APP_URL ?>/logo1.png" alt="BaronCast Logo" class="brand-logo">
                 <div class="brand-text">
                     <h1 class="brand-name"><?= APP_NAME ?></h1>
                     <p class="brand-tagline">Digital Voting Platform</p>

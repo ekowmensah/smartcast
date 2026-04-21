@@ -9,7 +9,7 @@
                     <!-- Brand Section -->
                     <div class="footer-brand">
                         <div class="footer-logo-section">
-                            <img src="<?= APP_URL ?>/logo1.png" alt="SmartCast Logo" class="footer-logo">
+                            <img src="<?= APP_URL ?>/logo1.png" alt="BaronCast Logo" class="footer-logo">
                             <div class="footer-brand-text">
                                 <h3 class="footer-brand-name"><?= APP_NAME ?></h3>
                                 <p class="footer-tagline">Ghana's Leading Digital Voting Platform</p>
@@ -102,7 +102,7 @@
                                 <i class="fas fa-envelope"></i>
                                 <div>
                                     <strong>Email</strong>
-                                    <p>support@smartcastgh.com</p>
+                                    <p>support@baroncast.online</p>
                                 </div>
                             </div>
                             <div class="contact-item">

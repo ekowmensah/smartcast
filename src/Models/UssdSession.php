@@ -223,7 +223,7 @@ class UssdSession extends BaseModel
         $sessionData = $this->getSessionData($sessionId);
         $tenantId = $sessionData['tenant_id'] ?? null;
         
-        $welcomeMessage = "Welcome to SmartCastGH!";
+        $welcomeMessage = "Welcome to BaronCast!";
         
         if ($tenantId) {
             $tenantModel = new Tenant();
@@ -249,7 +249,7 @@ class UssdSession extends BaseModel
                     }
                 } else {
                     // Use tenant name, truncate if too long
-                    $tenantName = $tenant['name'] ?? 'SmartCastGH';
+                    $tenantName = $tenant['name'] ?? 'BaronCast';
                     if (strlen($tenantName) > 15) {
                         $tenantName = substr($tenantName, 0, 15);
                     }
@@ -290,7 +290,7 @@ class UssdSession extends BaseModel
             case '0':
                 // Exit
                 $this->endSession($sessionId);
-                return $this->createResponse('Thank you for using SmartCastGH!', true);
+                return $this->createResponse('Thank you for using BaronCast!', true);
                 
             default:
                 return $this->createResponse('Invalid selection. Please try again.');
@@ -428,7 +428,7 @@ class UssdSession extends BaseModel
         
         // TODO: Send SMS with registration link
         // $smsService = new SmsService();
-        // $smsService->send($phoneNumber, "Create your event on SmartCastGH: {$registrationUrl}");
+        // $smsService->send($phoneNumber, "Create your event on BaronCast: {$registrationUrl}");
         
         $this->endSession($sessionId);
         

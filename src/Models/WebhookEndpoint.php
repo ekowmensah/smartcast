@@ -56,7 +56,7 @@ class WebhookEndpoint extends BaseModel
             'event' => 'webhook.test',
             'timestamp' => time(),
             'data' => [
-                'message' => 'This is a test webhook from SmartCast',
+                'message' => 'This is a test webhook from BaronCast',
                 'endpoint_id' => $endpointId
             ]
         ];

@@ -258,7 +258,7 @@ $baseCode = \SmartCast\Helpers\UssdHelper::getBaseCodeFormatted();
         <p class="text-muted mb-4">
             You don't have a USSD code assigned yet. Contact our support team to get started with USSD voting.
         </p>
-        <a href="mailto:support@smartcast.com" class="btn btn-primary">
+        <a href="mailto:support@baroncast.online" class="btn btn-primary">
             <i class="fas fa-envelope me-2"></i>Contact Support
         </a>
     </div>

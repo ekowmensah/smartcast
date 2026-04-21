@@ -550,7 +550,7 @@ class PayoutController extends BaseController
         header('Content-Type: text/plain');
         header('Content-Disposition: attachment; filename="payout-receipt-' . $payout['payout_id'] . '.txt"');
         
-        echo "SMARTCAST PAYOUT RECEIPT\n";
+        echo "BARONCAST PAYOUT RECEIPT\n";
         echo "========================\n\n";
         echo "Payout ID: " . $payout['payout_id'] . "\n";
         echo "Organization: " . $payout['tenant_name'] . "\n";
@@ -569,7 +569,7 @@ class PayoutController extends BaseController
         echo "Processed: " . ($processedAt ? date('F j, Y g:i A', strtotime($processedAt)) : 'N/A') . "\n";
         echo "\nThis receipt confirms the successful payout processing.\n";
         echo "Generated on: " . date('F j, Y g:i A') . "\n";
-        echo "\nThank you for using SmartCast!\n";
+        echo "\nThank you for using BaronCast!\n";
     }
 
     private function formatReceiptMethodDetails($methodType, array $details)

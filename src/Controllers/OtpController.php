@@ -182,7 +182,7 @@ class OtpController extends Controller
         // TODO: Integrate with SMS gateway (Hubtel SMS, Twilio, etc.)
         // For now, log the OTP (development mode)
         
-        $message = "Your SmartCast verification code is: {$otp}. Valid for 5 minutes. Do not share this code.";
+        $message = "Your BaronCast verification code is: {$otp}. Valid for 5 minutes. Do not share this code.";
         
         // In development, just log it
         if (defined('APP_DEBUG') && APP_DEBUG === true) {

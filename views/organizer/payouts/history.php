@@ -387,7 +387,7 @@ function openReceiptPreview(payoutId) {
                 '<div class="border rounded p-3">' +
                     '<div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">' +
                         '<div>' +
-                            '<h5 class="mb-1">SmartCast Payout Receipt</h5>' +
+                            '<h5 class="mb-1">BaronCast Payout Receipt</h5>' +
                             '<div class="text-muted small">Payout ID: <code>' + escapeHtml(p.payout_id || 'N/A') + '</code></div>' +
                         '</div>' +
                         '<span class="badge text-bg-success">Paid</span>' +

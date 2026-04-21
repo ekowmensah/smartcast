@@ -211,7 +211,7 @@ class RevenueWebhookService
             'event' => 'webhook.test',
             'timestamp' => date('c'),
             'data' => [
-                'message' => 'This is a test webhook from SmartCast',
+                'message' => 'This is a test webhook from BaronCast',
                 'tenant_id' => $tenantId,
                 'test_timestamp' => time()
             ]

@@ -5,15 +5,15 @@
 
 // Database Configuration
 define('DB_HOST', 'localhost');
-define('DB_NAME', 'smartcast');
+define('DB_NAME', 'baronprimecast');
 define('DB_USER', 'root');
 define('DB_PASS', '');
 define('DB_CHARSET', 'utf8mb4');
 
 // Application Configuration
-define('APP_NAME', 'SmartCast Voting System');
+define('APP_NAME', 'BaronCast Voting System');
 define('APP_VERSION', '1.0.0');
-define('APP_URL', 'http://localhost/smartcast');
+define('APP_URL', 'http://localhost/baronprimecast');
 define('APP_DEBUG', true);
 
 // Security Configuration

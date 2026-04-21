@@ -495,8 +495,8 @@ class VoteController extends BaseController
                 'callback_url' => APP_URL . "/api/payment/callback/{$transactionId}",
                 'return_url' => APP_URL . "/api/payment/callback/{$transactionId}",
                 'cancellation_url' => APP_URL . "/voting/{$eventSlug}",
-                'email' => $data['email'] ?? 'voter@smartcast.com',
-                'customer_name' => $data['customer_name'] ?? 'SmartCast Voter',
+                'email' => $data['email'] ?? 'voter@baroncast.com',
+                'customer_name' => $data['customer_name'] ?? 'BaronCast Voter',
                 'tenant_id' => $event['tenant_id'],
                 'voting_transaction_id' => $transactionId,
                 'related_id' => $transactionId,
@@ -518,8 +518,8 @@ class VoteController extends BaseController
             } elseif ($paymentMethod === 'flutterwave') {
                 // Flutterwave payment (international - supports multiple payment methods)
                 $paymentData['country'] = $data['country'] ?? 'GH';
-                $paymentData['name'] = $data['customer_name'] ?? 'SmartCast Voter';
-                $paymentData['email'] = $data['email'] ?? 'voter@smartcast.com';
+                $paymentData['name'] = $data['customer_name'] ?? 'BaronCast Voter';
+                $paymentData['email'] = $data['email'] ?? 'voter@baroncast.com';
                 $paymentData['phone'] = $data['msisdn'] ?? '0000000000';
                 
                 // Flutterwave will handle payment method selection on their checkout page
@@ -1710,7 +1710,7 @@ class VoteController extends BaseController
     public function showShortcodeVoting()
     {
         $this->view('voting/shortcode', [
-            'title' => 'Vote by Shortcode - SmartCast'
+            'title' => 'Vote by Shortcode - BaronCast'
         ]);
     }
 

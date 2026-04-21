@@ -579,7 +579,7 @@ We're thrilled to announce our newest voting event that you won't want to miss!
 Don't miss out on this amazing opportunity. Vote now and make your voice heard!
 
 Best regards,
-The SmartCast Team`;
+The BaronCast Team`;
             break;
         case 'reminder':
             templateContent = `⏰ Don't Forget to Vote!
@@ -593,14 +593,14 @@ Your vote matters! Make sure to participate before the deadline.
 Vote Now: [Vote Link]
 
 Thanks for your participation!
-The SmartCast Team`;
+The BaronCast Team`;
             break;
         case 'newsletter':
-            templateContent = `📰 SmartCast Newsletter - [Month] Edition
+            templateContent = `📰 BaronCast Newsletter - [Month] Edition
 
 Hi [Name],
 
-Here's what's been happening in the SmartCast community:
+Here's what's been happening in the BaronCast community:
 
 • Event highlights
 • Winner announcements
@@ -610,7 +610,7 @@ Here's what's been happening in the SmartCast community:
 Stay connected with us for more updates!
 
 Best regards,
-The SmartCast Team`;
+The BaronCast Team`;
             break;
     }
     

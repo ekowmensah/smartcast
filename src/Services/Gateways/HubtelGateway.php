@@ -55,13 +55,13 @@ class HubtelGateway
         
         // Prepare payment data for Hubtel
         $paymentData = [
-            'CustomerName' => $data['customer_name'] ?? 'SmartCast Voter',
+            'CustomerName' => $data['customer_name'] ?? 'BaronCast Voter',
             'CustomerMsisdn' => $phone,
             'CustomerEmail' => $data['email'] ?? $this->generateEmailFromPhone($phone),
             'Channel' => $channel,
             'Amount' => (float) $data['amount'],
             'PrimaryCallbackUrl' => $data['callback_url'] ?? $this->getDefaultCallbackUrl(),
-            'Description' => $data['description'] ?? 'SmartCast Vote Payment',
+            'Description' => $data['description'] ?? 'BaronCast Vote Payment',
             'ClientReference' => $data['reference']
         ];
         
@@ -145,13 +145,13 @@ class HubtelGateway
         // Prepare payment data for Hubtel Checkout API
         $paymentData = [
             'clientReference' => $data['reference'],
-            'description' => $data['description'] ?? 'SmartCast Vote Payment',
+            'description' => $data['description'] ?? 'BaronCast Vote Payment',
             'totalAmount' => (float) $data['amount'],
             'callbackUrl' => $data['callback_url'] ?? $this->getDefaultCallbackUrl(),
             'returnUrl' => $data['return_url'] ?? $data['callback_url'] ?? $this->getDefaultCallbackUrl(),
             'cancellationUrl' => $data['cancellation_url'] ?? $data['callback_url'] ?? $this->getDefaultCallbackUrl(),
             'merchantAccountNumber' => $this->config['merchant_account'] ?? '',
-            'customerName' => $data['customer_name'] ?? 'SmartCast Voter',
+            'customerName' => $data['customer_name'] ?? 'BaronCast Voter',
             'customerEmail' => $data['email'] ?? 'voter@smartcast.com',
             'customerPhoneNumber' => $data['phone'] ?? '',
         ];
@@ -609,7 +609,7 @@ class HubtelGateway
     private function generateEmailFromPhone($phone)
     {
         $hash = substr(md5($phone), 0, 8);
-        return "voter{$hash}@smartcast.com";
+        return "voter{$hash}@baroncast.online";
     }
     
     /**

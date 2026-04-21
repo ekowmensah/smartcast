@@ -84,12 +84,12 @@ class NotificationService
     {
         $loginUrl = APP_URL . '/login';
         
-        return "🎉 Great news! Your SmartCast account has been APPROVED!\n\n" .
+        return "🎉 Great news! Your BaronCast account has been APPROVED!\n\n" .
                "Organization: {$tenantData['name']}\n" .
                "Plan: {$tenantData['plan']}\n\n" .
                "You can now login and start creating voting events.\n\n" .
                "Login: {$loginUrl}\n\n" .
-               "Welcome to SmartCast!";
+               "Welcome to BaronCast!";
     }
     
     /**
@@ -132,7 +132,7 @@ class NotificationService
      */
     private function sendTenantRejectionEmail($tenantData, $reason)
     {
-        $subject = "Account Application Update - SmartCast";
+        $subject = "Account Application Update - BaronCast";
         $supportEmail = $_ENV['SUPPORT_EMAIL'] ?? 'support@smartcast.com.gh';
         
         $body = "
@@ -141,7 +141,7 @@ class NotificationService
         <head>
             <meta charset='UTF-8'>
             <meta name='viewport' content='width=device-width, initial-scale=1.0'>
-            <title>Account Application Update - SmartCast</title>
+            <title>Account Application Update - BaronCast</title>
             <style>
                 body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
                 .container { max-width: 600px; margin: 0 auto; padding: 20px; }
@@ -155,13 +155,13 @@ class NotificationService
             <div class='container'>
                 <div class='header'>
                     <h1>Account Application Update</h1>
-                    <p>SmartCast Account Review</p>
+                    <p>BaronCast Account Review</p>
                 </div>
                 
                 <div class='content'>
                     <h2>Dear {$tenantData['name']},</h2>
                     
-                    <p>Thank you for your interest in SmartCast. After reviewing your account application, we are unable to approve it at this time.</p>
+                    <p>Thank you for your interest in BaronCast. After reviewing your account application, we are unable to approve it at this time.</p>
                     
                     " . (!empty($reason) ? "
                     <div class='highlight'>
@@ -172,14 +172,14 @@ class NotificationService
                     
                     <p>If you believe this decision was made in error or if you have additional information to provide, please contact our support team at <a href='mailto:{$supportEmail}'>{$supportEmail}</a>.</p>
                     
-                    <p>We appreciate your understanding and interest in SmartCast.</p>
+                    <p>We appreciate your understanding and interest in BaronCast.</p>
                     
                     <p>Best regards,<br>
-                    <strong>The SmartCast Team</strong></p>
+                    <strong>The BaronCast Team</strong></p>
                 </div>
                 
                 <div class='footer'>
-                    <p>&copy; " . date('Y') . " SmartCast. All rights reserved.</p>
+                    <p>&copy; " . date('Y') . " BaronCast. All rights reserved.</p>
                 </div>
             </div>
         </body>
@@ -203,11 +203,11 @@ class NotificationService
             throw new \Exception('No active SMS gateway configured');
         }
         
-        $message = "SmartCast Account Update\n\n" .
+        $message = "BaronCast Account Update\n\n" .
                    "Your account application for {$tenantData['name']} could not be approved at this time.\n\n" .
                    (!empty($reason) ? "Reason: {$reason}\n\n" : "") .
                    "Contact support@smartcast.com.gh for assistance.\n\n" .
-                   "Thank you for your interest in SmartCast.";
+                   "Thank you for your interest in BaronCast.";
         
         return $this->smsService->sendSms($gateway, $tenantData['phone'], $message);
     }

@@ -459,7 +459,7 @@ include __DIR__ . '/../layout/public_header.php';
                 <div class="cta-content">
                     <h2 class="display-5 fw-bold mb-4 text-white">Ready to Transform Your Events?</h2>
                     <p class="lead mb-0 text-light">
-                        Join thousands of event organizers who trust SmartCast for their voting needs. 
+                        Join thousands of event organizers who trust BaronCast for their voting needs. 
                         Start your FREE Events today and experience the future of digital voting.
                     </p>
                 </div>
@@ -1115,13 +1115,13 @@ if (typeof bootstrap === 'undefined') {
         <div class="row">
             <div class="col-lg-8 mx-auto">
                 <div class="seo-content">
-                    <h2 class="h3 fw-bold text-center mb-4">Digital Voting Platform Ghana - SmartCast</h2>
+                    <h2 class="h3 fw-bold text-center mb-4">Digital Voting Platform Ghana - BaronCast</h2>
                     
                     <div class="row g-4">
                         <div class="col-md-6">
                             <h3 class="h5 fw-semibold mb-3">Mobile Money Voting in Ghana</h3>
                             <p class="text-muted">
-                                Experience seamless <strong>digital voting in Ghana</strong> with SmartCast's secure platform. 
+                                Experience seamless <strong>digital voting in Ghana</strong> with BaronCast's secure platform. 
                                 Vote using <strong>MTN Mobile Money</strong>, <strong>Vodafone Cash</strong>, or <strong>AirtelTigo Money</strong> 
                                 for talent shows, competitions, and democratic processes across Ghana.
                             </p>
@@ -1146,7 +1146,7 @@ if (typeof bootstrap === 'undefined') {
                         </div>
                         
                         <div class="col-md-6">
-                            <h3 class="h5 fw-semibold mb-3">Why Choose SmartCast Ghana</h3>
+                            <h3 class="h5 fw-semibold mb-3">Why Choose BaronCast Ghana</h3>
                             <p class="text-muted">
                                 As <strong>Ghana's leading voting platform</strong>, we provide <strong>fraud-free voting</strong>, 
                                 instant mobile money payments, and transparent results. Perfect for organizers seeking a 
@@ -1186,7 +1186,7 @@ if (typeof bootstrap === 'undefined') {
                         </h3>
                         <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                             <div class="accordion-body">
-                                <p>Voting with mobile money on SmartCast is simple! Choose your contestant, select mobile money as payment method, 
+                                <p>Voting with mobile money on BaronCast is simple! Choose your contestant, select mobile money as payment method, 
                                 enter your MTN, Vodafone, or AirtelTigo number, and complete the secure payment. You'll receive an SMS receipt 
                                 confirming your vote was counted.</p>
                             </div>
@@ -1196,12 +1196,12 @@ if (typeof bootstrap === 'undefined') {
                     <div class="accordion-item">
                         <h3 class="accordion-header">
                             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
-                                Is SmartCast voting secure and fraud-free?
+                                Is BaronCast voting secure and fraud-free?
                             </button>
                         </h3>
                         <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                             <div class="accordion-body">
-                                <p>Yes! SmartCast uses bank-level encryption and fraud prevention technology. Every vote is verified, 
+                                <p>Yes! BaronCast uses bank-level encryption and fraud prevention technology. Every vote is verified, 
                                 tracked, and secured. Our transparent system provides real-time results and verifiable receipts 
                                 for complete trust in the voting process.</p>
                             </div>
@@ -1211,12 +1211,12 @@ if (typeof bootstrap === 'undefined') {
                     <div class="accordion-item">
                         <h3 class="accordion-header">
                             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
-                                What types of events can use SmartCast for voting?
+                                What types of events can use BaronCast for voting?
                             </button>
                         </h3>
                         <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                             <div class="accordion-body">
-                                <p>SmartCast supports all types of voting events in Ghana including talent shows, beauty pageants, 
+                                <p>BaronCast supports all types of voting events in Ghana including talent shows, beauty pageants, 
                                 music competitions, sports awards, community elections, corporate voting, and any democratic process 
                                 requiring secure, transparent voting with mobile money integration.</p>
                             </div>
@@ -1231,7 +1231,7 @@ if (typeof bootstrap === 'undefined') {
                         </h3>
                         <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                             <div class="accordion-body">
-                                <p>SmartCast provides real-time voting results that update instantly as votes are cast. 
+                                <p>BaronCast provides real-time voting results that update instantly as votes are cast. 
                                 You can watch live leaderboards, track contestant performance, and see transparent 
                                 vote counts throughout the entire voting period.</p>
                             </div>

@@ -401,7 +401,7 @@ class SmsService
             throw new \Exception('Gateway not found');
         }
         
-        $testMessage = "Test message from SmartCast voting system. Time: " . date('Y-m-d H:i:s');
+        $testMessage = "Test message from BaronCast voting system. Time: " . date('Y-m-d H:i:s');
         $phone = $testPhone ?? $gateway['test_phone'] ?? '233545644749';
         
         return $this->sendSms($gateway, $phone, $testMessage);

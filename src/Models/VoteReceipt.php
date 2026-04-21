@@ -233,7 +233,7 @@ class VoteReceipt extends BaseModel
         <body>
             <div class="receipt">
                 <div class="header">
-                    <div class="logo">SmartCast</div>
+                    <div class="logo">BaronCast</div>
                     <div>Vote Receipt</div>
                     <div class="receipt-code">' . $details['receipt_code'] . '</div>
                 </div>

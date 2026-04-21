@@ -674,7 +674,7 @@ class PayoutController extends BaseController
         header('Content-Disposition: attachment; filename="payout-receipt-' . $payout['payout_id'] . '.txt"');
         
         echo "============================================\n";
-        echo "         SMARTCAST PAYOUT RECEIPT           \n";
+        echo "         BARONCAST PAYOUT RECEIPT           \n";
         echo "============================================\n\n";
         echo "Payout ID:      " . $payout['payout_id'] . "\n";
         echo "Organizer:      " . $payout['tenant_name'] . "\n";

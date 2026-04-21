@@ -17,7 +17,7 @@ class EmailServiceSimple
     public function sendTenantApprovalEmail($tenantData)
     {
         try {
-            $subject = "Account Approved - Welcome to SmartCast!";
+            $subject = "Account Approved - Welcome to BaronCast!";
             $body = $this->getTenantApprovalTemplate($tenantData);
             
             return $this->sendEmail(
@@ -43,7 +43,7 @@ class EmailServiceSimple
             $headers = [];
             $headers[] = 'From: ' . $this->config['from_name'] . ' <' . $this->config['from_email'] . '>';
             $headers[] = 'Reply-To: ' . $this->config['reply_to_name'] . ' <' . $this->config['reply_to_email'] . '>';
-            $headers[] = 'X-Mailer: SmartCast';
+            $headers[] = 'X-Mailer: BaronCast';
             
             if ($isHtml) {
                 $headers[] = 'MIME-Version: 1.0';
@@ -79,7 +79,7 @@ class EmailServiceSimple
         <head>
             <meta charset='UTF-8'>
             <meta name='viewport' content='width=device-width, initial-scale=1.0'>
-            <title>Account Approved - SmartCast</title>
+            <title>Account Approved - BaronCast</title>
             <style>
                 body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
                 .container { max-width: 600px; margin: 0 auto; padding: 20px; }
@@ -93,14 +93,14 @@ class EmailServiceSimple
         <body>
             <div class='container'>
                 <div class='header'>
-                    <h1>🎉 Welcome to SmartCast!</h1>
+                    <h1>🎉 Welcome to BaronCast!</h1>
                     <p>Your account has been approved</p>
                 </div>
                 
                 <div class='content'>
                     <h2>Dear {$tenantData['name']},</h2>
                     
-                    <p>Great news! Your SmartCast account has been approved and is now ready for use.</p>
+                    <p>Great news! Your BaronCast account has been approved and is now ready for use.</p>
                     
                     <div class='highlight'>
                         <strong>Account Details:</strong><br>
@@ -118,7 +118,7 @@ class EmailServiceSimple
                     
                     <h3>What's Next?</h3>
                     <ul>
-                        <li>Login to your SmartCast dashboard</li>
+                        <li>Login to your BaronCast dashboard</li>
                         <li>Complete your organization profile</li>
                         <li>Create your first voting event</li>
                         <li>Invite participants and start voting</li>
@@ -129,12 +129,12 @@ class EmailServiceSimple
                     <p>Welcome aboard!</p>
                     
                     <p>Best regards,<br>
-                    <strong>The SmartCast Team</strong></p>
+                    <strong>The BaronCast Team</strong></p>
                 </div>
                 
                 <div class='footer'>
-                    <p>This email was sent to {$tenantData['email']} because your SmartCast account was approved.</p>
-                    <p>&copy; " . date('Y') . " SmartCast. All rights reserved.</p>
+                    <p>This email was sent to {$tenantData['email']} because your BaronCast account was approved.</p>
+                    <p>&copy; " . date('Y') . " BaronCast. All rights reserved.</p>
                 </div>
             </div>
         </body>
@@ -160,10 +160,10 @@ class EmailServiceSimple
      */
     public function sendTestEmail($toEmail, $toName = 'Test User')
     {
-        $subject = "Test Email from SmartCast";
+        $subject = "Test Email from BaronCast";
         $body = "
         <h2>Test Email</h2>
-        <p>This is a test email from SmartCast to verify email configuration.</p>
+        <p>This is a test email from BaronCast to verify email configuration.</p>
         <p>Time: " . date('Y-m-d H:i:s') . "</p>
         <p>If you received this email, the email service is working correctly.</p>
         ";

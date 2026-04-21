@@ -208,7 +208,7 @@ class VoteCompletionService
      */
     private function generateReceiptNumber($transaction)
     {
-        $prefix = 'SC'; // SmartCast
+        $prefix = 'BC'; // BaronCast
         $timestamp = date('ymd');
         $transactionId = str_pad($transaction['id'], 6, '0', STR_PAD_LEFT);
         $random = strtoupper(substr(md5(uniqid()), 0, 3));

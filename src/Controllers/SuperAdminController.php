@@ -3262,8 +3262,8 @@ class SuperAdminController extends BaseController
     private function getGlobalSettings()
     {
         return [
-            'platform_name' => 'SmartCast',
-            'platform_url' => 'https://smartcast.example.com',
+            'platform_name' => 'BaronCast',
+            'platform_url' => 'https://baroncast.example.com',
             'default_timezone' => 'UTC',
             'allow_registration' => true,
             'maintenance_mode' => false

@@ -242,7 +242,7 @@
             <div class="card-body">
                 <div class="alert alert-info">
                     <i class="fas fa-info-circle me-2"></i>
-                    API keys allow external applications to access your SmartCast data. Keep them secure and never share them publicly.
+                    API keys allow external applications to access your BaronCast data. Keep them secure and never share them publicly.
                 </div>
                 
                 <div class="api-key-item border rounded p-3 mb-3">

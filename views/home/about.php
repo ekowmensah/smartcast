@@ -5,7 +5,7 @@
     <div class="container">
         <div class="row align-items-center min-vh-50">
             <div class="col-lg-8 mx-auto text-center">
-                <h1 class="display-4 fw-bold mb-4">About SmartCast</h1>
+                <h1 class="display-4 fw-bold mb-4">About BaronCast</h1>
                 <p class="lead mb-4">
                     Revolutionizing digital voting with secure, transparent, and accessible solutions for events, competitions, and democratic processes across Ghana and beyond.
                 </p>
@@ -45,7 +45,7 @@
                             To democratize voting and make it accessible to everyone through innovative technology. We believe every voice matters and every vote should count, whether it's for a local talent show, university elections, or community decisions.
                         </p>
                         <p class="text-muted mb-0">
-                            SmartCast bridges the gap between traditional voting methods and modern digital solutions, ensuring transparency, security, and ease of use for all participants.
+                            BaronCast bridges the gap between traditional voting methods and modern digital solutions, ensuring transparency, security, and ease of use for all participants.
                         </p>
                     </div>
                 </div>
@@ -76,7 +76,7 @@
 <section class="py-5 bg-light">
     <div class="container">
         <div class="text-center mb-5">
-            <h2 class="fw-bold">SmartCast by the Numbers</h2>
+            <h2 class="fw-bold">BaronCast by the Numbers</h2>
             <p class="text-muted">Real impact, real results, real trust</p>
         </div>
         <div class="row g-4">
@@ -124,7 +124,7 @@
 <section class="py-5">
     <div class="container">
         <div class="text-center mb-5">
-            <h2 class="fw-bold">Why Choose SmartCast?</h2>
+            <h2 class="fw-bold">Why Choose BaronCast?</h2>
             <p class="text-muted">Powerful features designed for the African market</p>
         </div>
         <div class="row g-4">
@@ -372,7 +372,7 @@
             <div class="col-lg-8">
                 <h2 class="fw-bold mb-3">Ready to Transform Your Voting Experience?</h2>
                 <p class="lead mb-0">
-                    Join thousands of organizations already using SmartCast to conduct fair, transparent, and engaging voting events.
+                    Join thousands of organizations already using BaronCast to conduct fair, transparent, and engaging voting events.
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end">
@@ -399,7 +399,7 @@
                 </div>
                 <h5 class="fw-bold mb-2">Email Support</h5>
                 <p class="text-muted mb-2">Get help with your voting events</p>
-                <a href="mailto:support@smartcastgh.com" class="text-primary fw-semibold">support@smartcastgh.com</a>
+                <a href="mailto:support@baroncast.online" class="text-primary fw-semibold">support@baroncast.online</a>
             </div>
             <div class="col-lg-4 text-center">
                 <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">

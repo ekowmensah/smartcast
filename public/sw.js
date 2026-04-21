@@ -1,5 +1,5 @@
 // SmartCast Service Worker
-const CACHE_NAME = 'smartcast-v1.0.0';
+const CACHE_NAME = 'baroncast-v1.0.0';
 const OFFLINE_URL = '/offline.html';
 
 // Files to cache for offline functionality
@@ -22,27 +22,27 @@ const STATIC_CACHE_URLS = [
 
 // Install event - cache static resources
 self.addEventListener('install', event => {
-  console.log('SmartCast SW: Installing...');
+  console.log('BaronCast SW: Installing...');
   
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(cache => {
-        console.log('SmartCast SW: Caching static resources');
+        console.log('BaronCast SW: Caching static resources');
         return cache.addAll(STATIC_CACHE_URLS);
       })
       .then(() => {
-        console.log('SmartCast SW: Installation complete');
+        console.log('BaronCast SW: Installation complete');
         return self.skipWaiting();
       })
       .catch(error => {
-        console.error('SmartCast SW: Installation failed', error);
+        console.error('BaronCast SW: Installation failed', error);
       })
   );
 });
 
 // Activate event - clean up old caches
 self.addEventListener('activate', event => {
-  console.log('SmartCast SW: Activating...');
+  console.log('BaronCast SW: Activating...');
   
   event.waitUntil(
     caches.keys()
@@ -50,14 +50,14 @@ self.addEventListener('activate', event => {
         return Promise.all(
           cacheNames.map(cacheName => {
             if (cacheName !== CACHE_NAME) {
-              console.log('SmartCast SW: Deleting old cache', cacheName);
+              console.log('BaronCast SW: Deleting old cache', cacheName);
               return caches.delete(cacheName);
             }
           })
         );
       })
       .then(() => {
-        console.log('SmartCast SW: Activation complete');
+        console.log('BaronCast SW: Activation complete');
         return self.clients.claim();
       })
   );
@@ -116,14 +116,14 @@ self.addEventListener('fetch', event => {
 // Background sync for offline voting
 self.addEventListener('sync', event => {
   if (event.tag === 'background-vote-sync') {
-    console.log('SmartCast SW: Background sync triggered');
+    console.log('BaronCast SW: Background sync triggered');
     event.waitUntil(syncOfflineVotes());
   }
 });
 
 // Push notifications for voting updates
 self.addEventListener('push', event => {
-  console.log('SmartCast SW: Push notification received');
+  console.log('BaronCast SW: Push notification received');
   
   const options = {
     body: event.data ? event.data.text() : 'New voting update available',
@@ -149,13 +149,13 @@ self.addEventListener('push', event => {
   };
 
   event.waitUntil(
-    self.registration.showNotification('SmartCast', options)
+    self.registration.showNotification('BaronCast', options)
   );
 });
 
 // Handle notification clicks
 self.addEventListener('notificationclick', event => {
-  console.log('SmartCast SW: Notification clicked');
+  console.log('BaronCast SW: Notification clicked');
   
   event.notification.close();
 
@@ -185,14 +185,14 @@ async function syncOfflineVotes() {
         const response = await fetch(request);
         if (response.ok) {
           await cache.delete(request);
-          console.log('SmartCast SW: Offline vote synced successfully');
+          console.log('BaronCast SW: Offline vote synced successfully');
         }
       } catch (error) {
-        console.error('SmartCast SW: Failed to sync offline vote', error);
+        console.error('BaronCast SW: Failed to sync offline vote', error);
       }
     }
   } catch (error) {
-    console.error('SmartCast SW: Background sync failed', error);
+    console.error('BaronCast SW: Background sync failed', error);
   }
 }
 

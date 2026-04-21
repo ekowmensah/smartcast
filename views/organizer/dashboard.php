@@ -164,7 +164,7 @@ function copyUssdCode(code) {
         <div class="flex-grow-1">
             <h6 class="alert-heading mb-1">USSD Voting Available</h6>
             <p class="mb-2">Enable mobile voting for your events! Contact support to get your USSD code assigned.</p>
-            <a href="mailto:support@smartcast.com" class="btn btn-info btn-sm">
+            <a href="mailto:support@baroncast.online" class="btn btn-info btn-sm">
                 <i class="fas fa-envelope me-2"></i>Request USSD Code
             </a>
         </div>

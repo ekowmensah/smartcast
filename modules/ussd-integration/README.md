@@ -322,7 +322,7 @@ public function handleServiceFulfillment($input)
 ```php
 // Main menu
 $menu = [
-    'title' => 'Welcome to SmartCast',
+    'title' => 'Welcome to BaronCast',
     'options' => [
         ['key' => '1', 'text' => 'Active Events'],
         ['key' => '2', 'text' => 'Vote by Code'],

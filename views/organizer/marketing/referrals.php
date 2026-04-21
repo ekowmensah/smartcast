@@ -96,7 +96,7 @@
                 </div>
                 
                 <div class="input-group mb-3">
-                    <input type="text" class="form-control" id="referralLink" value="https://smartcast.com/ref/your-unique-code" readonly>
+                    <input type="text" class="form-control" id="referralLink" value="https://baroncast.online/ref/your-unique-code" readonly>
                     <button class="btn btn-outline-secondary" onclick="copyReferralLink()">
                         <i class="fas fa-copy"></i>
                     </button>
@@ -416,7 +416,7 @@ function copyReferralLink() {
 
 function shareOnSocial(platform) {
     const referralLink = document.getElementById('referralLink').value;
-    const message = "Check out SmartCast - the best platform for online voting events!";
+    const message = "Check out BaronCast - the best platform for online voting events!";
     
     let shareUrl = '';
     
@@ -431,7 +431,7 @@ function shareOnSocial(platform) {
             shareUrl = `https://wa.me/?text=${encodeURIComponent(message + ' ' + referralLink)}`;
             break;
         case 'email':
-            shareUrl = `mailto:?subject=${encodeURIComponent('Check out SmartCast!')}&body=${encodeURIComponent(message + '\n\n' + referralLink)}`;
+            shareUrl = `mailto:?subject=${encodeURIComponent('Check out BaronCast!')}&body=${encodeURIComponent(message + '\n\n' + referralLink)}`;
             break;
     }
     
@@ -443,8 +443,8 @@ function shareOnSocial(platform) {
 function shareReferral() {
     if (navigator.share) {
         navigator.share({
-            title: 'SmartCast Referral',
-            text: 'Check out SmartCast - the best platform for online voting events!',
+            title: 'BaronCast Referral',
+            text: 'Check out BaronCast - the best platform for online voting events!',
             url: document.getElementById('referralLink').value
         });
     } else {

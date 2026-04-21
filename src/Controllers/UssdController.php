@@ -136,7 +136,7 @@ class UssdController extends BaseController
         ]);
         
         // Build welcome message
-        $welcomeMessage = "Welcome to SmartCast Voting!\n\nEnter nominee code to vote:";
+        $welcomeMessage = "Welcome to BaronCast Voting!\n\nEnter nominee code to vote:";
         
         // Use custom welcome message if any tenant has one configured
         // (For shared codes, we use a generic message or the first tenant's message)

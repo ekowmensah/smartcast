@@ -1,5 +1,5 @@
-// SmartCast PWA JavaScript
-class SmartCastPWA {
+// BaronCast PWA JavaScript
+class BaronCastPWA {
     constructor() {
         this.init();
     }
@@ -8,8 +8,8 @@ class SmartCastPWA {
         // Register service worker
         if ('serviceWorker' in navigator) {
             try {
-                const registration = await navigator.serviceWorker.register('/smartcast/public/sw.js');
-                console.log('SmartCast PWA: Service Worker registered successfully', registration);
+                const registration = await navigator.serviceWorker.register('/baronprimecast/public/sw.js');
+                console.log('BaronCast PWA: Service Worker registered successfully', registration);
                 
                 // Handle service worker updates
                 registration.addEventListener('updatefound', () => {
@@ -21,7 +21,7 @@ class SmartCastPWA {
                     });
                 });
             } catch (error) {
-                console.error('SmartCast PWA: Service Worker registration failed', error);
+                console.error('BaronCast PWA: Service Worker registration failed', error);
             }
         }
 
@@ -42,14 +42,14 @@ class SmartCastPWA {
         let deferredPrompt;
         
         window.addEventListener('beforeinstallprompt', (e) => {
-            console.log('SmartCast PWA: Install prompt available');
+            console.log('BaronCast PWA: Install prompt available');
             e.preventDefault();
             deferredPrompt = e;
             this.showInstallButton(deferredPrompt);
         });
 
         window.addEventListener('appinstalled', () => {
-            console.log('SmartCast PWA: App installed successfully');
+            console.log('BaronCast PWA: App installed successfully');
             this.hideInstallButton();
             this.showInstallSuccessMessage();
         });
@@ -58,13 +58,13 @@ class SmartCastPWA {
     showInstallButton(deferredPrompt) {
         // Don't show if app is already installed
         if (this.isInstalled()) {
-            console.log('SmartCast PWA: App already installed, not showing install button');
+            console.log('BaronCast PWA: App already installed, not showing install button');
             return;
         }
 
         // Don't show if user has dismissed it before
-        if (localStorage.getItem('smartcast-install-dismissed') === 'true') {
-            console.log('SmartCast PWA: Install button previously dismissed');
+        if (localStorage.getItem('baroncast-install-dismissed') === 'true') {
+            console.log('BaronCast PWA: Install button previously dismissed');
             return;
         }
 
@@ -116,12 +116,12 @@ class SmartCastPWA {
                 if (deferredPrompt) {
                     deferredPrompt.prompt();
                     const { outcome } = await deferredPrompt.userChoice;
-                    console.log('SmartCast PWA: Install prompt result:', outcome);
+                    console.log('BaronCast PWA: Install prompt result:', outcome);
                     
                     if (outcome === 'accepted') {
-                        localStorage.setItem('smartcast-install-accepted', 'true');
+                        localStorage.setItem('baroncast-install-accepted', 'true');
                     } else {
-                        localStorage.setItem('smartcast-install-dismissed', 'true');
+                        localStorage.setItem('baroncast-install-dismissed', 'true');
                     }
                     
                     this.hideInstallButton();
@@ -171,7 +171,7 @@ class SmartCastPWA {
                 this.autoHideInstallButton();
             }, 30000);
 
-            console.log('SmartCast PWA: Install button shown, will auto-hide in 30 seconds');
+            console.log('BaronCast PWA: Install button shown, will auto-hide in 30 seconds');
         }
     }
 
@@ -188,8 +188,8 @@ class SmartCastPWA {
     }
 
     dismissInstallButton() {
-        console.log('SmartCast PWA: Install button dismissed by user');
-        localStorage.setItem('smartcast-install-dismissed', 'true');
+        console.log('BaronCast PWA: Install button dismissed by user');
+        localStorage.setItem('baroncast-install-dismissed', 'true');
         this.hideInstallButton();
         this.showNotification('Install prompt dismissed. You can still install from your browser menu.', 'info');
     }
@@ -197,14 +197,14 @@ class SmartCastPWA {
     autoHideInstallButton() {
         const installBtn = document.getElementById('pwa-install-btn');
         if (installBtn) {
-            console.log('SmartCast PWA: Auto-hiding install button after 30 seconds');
+            console.log('BaronCast PWA: Auto-hiding install button after 30 seconds');
             this.hideInstallButton();
         }
     }
 
     showInstallSuccessMessage() {
-        localStorage.setItem('smartcast-install-accepted', 'true');
-        this.showNotification('SmartCast installed successfully! 🎉', 'success');
+        localStorage.setItem('baroncast-install-accepted', 'true');
+        this.showNotification('BaronCast installed successfully! 🎉', 'success');
     }
 
     showUpdateNotification() {
@@ -218,7 +218,7 @@ class SmartCastPWA {
         `;
         updateBtn.innerHTML = `
             <strong>Update Available!</strong>
-            <p class="mb-2">A new version of SmartCast is available.</p>
+            <p class="mb-2">A new version of BaronCast is available.</p>
             <button type="button" class="btn btn-sm btn-primary me-2" onclick="window.location.reload()">
                 Update Now
             </button>
@@ -263,23 +263,23 @@ class SmartCastPWA {
         try {
             const permission = await Notification.requestPermission();
             if (permission === 'granted') {
-                console.log('SmartCast PWA: Notification permission granted');
+                console.log('BaronCast PWA: Notification permission granted');
                 this.showNotification('You\'ll now receive voting updates!', 'success');
             }
         } catch (error) {
-            console.error('SmartCast PWA: Notification permission error', error);
+            console.error('BaronCast PWA: Notification permission error', error);
         }
     }
 
     initOfflineDetection() {
         window.addEventListener('online', () => {
-            console.log('SmartCast PWA: Back online');
+            console.log('BaronCast PWA: Back online');
             this.showNotification('You\'re back online! 🌐', 'success');
             this.syncOfflineData();
         });
 
         window.addEventListener('offline', () => {
-            console.log('SmartCast PWA: Gone offline');
+            console.log('BaronCast PWA: Gone offline');
             this.showNotification('You\'re offline. Some features may be limited.', 'warning');
         });
 
@@ -308,10 +308,10 @@ class SmartCastPWA {
         try {
             const registration = await navigator.serviceWorker.ready;
             await registration.sync.register('background-vote-sync');
-            console.log('SmartCast PWA: Background sync registered');
+            console.log('BaronCast PWA: Background sync registered');
             this.showNotification('Your vote will be submitted when you\'re back online.', 'info');
         } catch (error) {
-            console.error('SmartCast PWA: Background sync registration failed', error);
+            console.error('BaronCast PWA: Background sync registration failed', error);
         }
     }
 
@@ -324,7 +324,7 @@ class SmartCastPWA {
                     await registration.sync.register('background-vote-sync');
                 }
             } catch (error) {
-                console.error('SmartCast PWA: Sync failed', error);
+                console.error('BaronCast PWA: Sync failed', error);
             }
         }
     }
@@ -362,7 +362,7 @@ class SmartCastPWA {
                            window.navigator.standalone === true;
         
         // Check if user has previously accepted installation
-        const wasAccepted = localStorage.getItem('smartcast-install-accepted') === 'true';
+        const wasAccepted = localStorage.getItem('baroncast-install-accepted') === 'true';
         
         // Check if running from home screen (Android)
         const isFromHomeScreen = document.referrer.includes('android-app://');
@@ -379,18 +379,18 @@ class SmartCastPWA {
 
     // Utility method to reset install prompt state (for testing)
     resetInstallPrompt() {
-        localStorage.removeItem('smartcast-install-dismissed');
-        localStorage.removeItem('smartcast-install-accepted');
-        console.log('SmartCast PWA: Install prompt state reset');
+        localStorage.removeItem('baroncast-install-dismissed');
+        localStorage.removeItem('baroncast-install-accepted');
+        console.log('BaronCast PWA: Install prompt state reset');
     }
 }
 
 // Initialize PWA when DOM is loaded
 document.addEventListener('DOMContentLoaded', () => {
-    window.smartcastPWA = new SmartCastPWA();
+    window.baroncastPWA = new BaronCastPWA();
     
     // Add PWA-specific styling if running as PWA
-    if (window.smartcastPWA.isPWA()) {
+    if (window.baroncastPWA.isPWA()) {
         document.body.classList.add('pwa-mode');
         
         // Add PWA-specific CSS

@@ -39,7 +39,7 @@ class MoMoPaymentService
         if (empty($email)) {
             // Create a valid email from phone number
             $hash = substr(md5($phone), 0, 8);
-            $email = "voter{$hash}@smartcastgh.com";
+            $email = "voter{$hash}@baroncast.online";
         }
         
         // Prepare payment data for PaymentService

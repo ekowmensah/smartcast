@@ -345,7 +345,7 @@ function viewReceipt(receiptId) {
     const receiptContent = `
         <div class="receipt-container">
             <div class="text-center mb-4">
-                <h4>SmartCast Voting Receipt</h4>
+                <h4>BaronCast Voting Receipt</h4>
                 <p class="text-muted">Receipt ID: ${receiptId}</p>
             </div>
             

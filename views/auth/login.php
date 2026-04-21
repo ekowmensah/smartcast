@@ -29,7 +29,7 @@
             <div class="col-lg-7 d-none d-lg-flex auth-left-panel">
                 <div class="auth-content">
                     <div class="auth-brand mb-5">
-                        <img src="<?= APP_URL ?>/logo1.png" alt="SmartCast Logo" class="auth-logo-img">
+                        <img src="<?= APP_URL ?>/logo1.png" alt="BaronCast Logo" class="auth-logo-img">
                         <h1 class="auth-brand-text"><?= APP_NAME ?></h1>
                         <p class="auth-tagline">Ghana's Leading Digital Voting Platform</p>
                     </div>
@@ -90,7 +90,7 @@
                 <div class="auth-form-container">
                     <!-- Mobile Logo -->
                     <div class="d-lg-none text-center mb-4">
-                        <img src="<?= APP_URL ?>/logo1.png" alt="SmartCast Logo" class="mobile-logo">
+                        <img src="<?= APP_URL ?>/logo1.png" alt="BaronCast Logo" class="mobile-logo">
                         <h2 class="mobile-brand-text mt-2"><?= APP_NAME ?></h2>
                     </div>
                     
@@ -183,7 +183,7 @@
                             
                             <button type="submit" class="btn btn-primary btn-modern w-100 mb-4">
                                 <i class="fas fa-sign-in-alt me-2"></i>
-                                Sign In to SmartCast
+                                Sign In to BaronCast
                             </button>
                             
                             <div class="text-center">
@@ -196,7 +196,7 @@
                         
                         <div class="auth-form-footer">
                             <div class="divider">
-                                <span>New to SmartCast?</span>
+                                <span>New to BaronCast?</span>
                             </div>
                             
                             <div class="text-center mt-4">

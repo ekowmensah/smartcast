@@ -1,6 +1,6 @@
 {
-    "name": "smartcast/voting-platform",
-    "description": "SmartCast Voting Platform",
+    "name": "baroncast/voting-platform",
+    "description": "BaronCast Voting Platform",
     "type": "project",
     "require": {
         "php": ">=7.4",
@@ -8,7 +8,7 @@
     },
     "autoload": {
         "psr-4": {
-            "SmartCast\\": "src/"
+            "BaronCast\\": "src/"
         }
     },
     "require-dev": {
