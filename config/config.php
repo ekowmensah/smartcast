@@ -63,7 +63,7 @@ define('MAX_FILE_SIZE', 5 * 1024 * 1024); // 5MB
 
 // Session Configuration
 define('SESSION_LIFETIME', 3600); // 1 hour
-define('SESSION_NAME', 'smartcast_session');
+define('SESSION_NAME', 'baroncast_session');
 
 // Multi-tenant Dashboard URLs
 define('PUBLIC_URL', APP_URL);

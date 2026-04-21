@@ -11,7 +11,9 @@ class Event extends BaseModel
     protected $fillable = [
         'tenant_id', 'name', 'code', 'description', 'featured_image',
         'start_date', 'end_date', 'vote_price', 'active', 'status', 'visibility',
-        'admin_status', 'admin_notes', 'created_by', 'results_visible'
+        'admin_status', 'admin_notes', 'created_by', 'results_visible',
+        'self_nomination_enabled', 'nomination_requires_approval',
+        'nomination_start_at', 'nomination_end_at'
     ];
     
     public function getActiveEvents($tenantId = null)
@@ -155,5 +157,38 @@ class Event extends BaseModel
                $event['status'] === 'active' && 
                $now >= $event['start_date'] && 
                $now <= $event['end_date'];
+    }
+
+    public function canAcceptNominations($eventId)
+    {
+        $event = $this->find($eventId);
+        if (!$event) {
+            return false;
+        }
+
+        return $this->isNominationOpen($event);
+    }
+
+    public function isNominationOpen($event)
+    {
+        if (empty($event['self_nomination_enabled'])) {
+            return false;
+        }
+
+        if (($event['status'] ?? '') !== 'active' || ($event['visibility'] ?? '') !== 'public') {
+            return false;
+        }
+
+        $now = time();
+
+        if (!empty($event['nomination_start_at']) && strtotime($event['nomination_start_at']) > $now) {
+            return false;
+        }
+
+        if (!empty($event['nomination_end_at']) && strtotime($event['nomination_end_at']) < $now) {
+            return false;
+        }
+
+        return true;
     }
 }

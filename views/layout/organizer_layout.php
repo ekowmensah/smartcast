@@ -82,6 +82,12 @@
                         </a>
                     </li>
                     <li class="nav-item">
+                        <a class="nav-link" href="<?= ORGANIZER_URL ?>/nominations">
+                            <i class="nav-icon fas fa-user-check"></i>
+                            Nomination Approvals
+                        </a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link" href="<?= ORGANIZER_URL ?>/categories">
                             <i class="nav-icon fas fa-tags"></i>
                             Categories

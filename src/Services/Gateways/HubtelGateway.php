@@ -152,7 +152,7 @@ class HubtelGateway
             'cancellationUrl' => $data['cancellation_url'] ?? $data['callback_url'] ?? $this->getDefaultCallbackUrl(),
             'merchantAccountNumber' => $this->config['merchant_account'] ?? '',
             'customerName' => $data['customer_name'] ?? 'BaronCast Voter',
-            'customerEmail' => $data['email'] ?? 'voter@smartcast.com',
+            'customerEmail' => $data['email'] ?? 'voter@baroncast.online',
             'customerPhoneNumber' => $data['phone'] ?? '',
         ];
         

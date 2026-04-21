@@ -79,6 +79,12 @@ $eventStatus = getEventStatus($event);
         <a href="<?= ORGANIZER_URL ?>/events/wizard?edit=<?= $event['id'] ?>/edit" class="btn btn-outline-primary">
             <i class="fas fa-edit me-1"></i>Edit
         </a>
+        <a href="<?= ORGANIZER_URL ?>/events/<?= $event['id'] ?>/nominations" class="btn btn-outline-warning">
+            <i class="fas fa-user-check me-1"></i>Approve Nominations
+            <?php if (!empty($pendingNominationCount)): ?>
+                <span class="badge bg-danger ms-1"><?= (int)$pendingNominationCount ?></span>
+            <?php endif; ?>
+        </a>
         <a href="<?= ORGANIZER_URL ?>/events/<?= $event['id'] ?>/export-pdf" class="btn btn-outline-success">
             <i class="fas fa-file-pdf me-1"></i>Export PDF
         </a>
@@ -143,6 +149,18 @@ $eventStatus = getEventStatus($event);
         </a>
     <?php endif; ?>
 </div>
+
+<?php if (!empty($pendingNominationCount)): ?>
+<div class="alert alert-warning d-flex justify-content-between align-items-center">
+    <div>
+        <i class="fas fa-user-check me-2"></i>
+        <strong><?= (int)$pendingNominationCount ?> self-nomination<?= (int)$pendingNominationCount === 1 ? '' : 's' ?> awaiting approval.</strong>
+    </div>
+    <a href="<?= ORGANIZER_URL ?>/events/<?= $event['id'] ?>/nominations?status=pending" class="btn btn-warning btn-sm">
+        <i class="fas fa-check me-1"></i>Review Now
+    </a>
+</div>
+<?php endif; ?>
 
 <!-- Event Overview -->
 <div class="row mb-4">
@@ -219,6 +237,20 @@ $eventStatus = getEventStatus($event);
                                     <span class="badge bg-<?= $event['results_visible'] ? 'success' : 'secondary' ?>">
                                         <?= $event['results_visible'] ? 'Yes' : 'No' ?>
                                     </span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Self-Nomination:</strong></td>
+                                <td>
+                                    <span class="badge bg-<?= !empty($event['self_nomination_enabled']) ? 'success' : 'secondary' ?>">
+                                        <?= !empty($event['self_nomination_enabled']) ? 'Open' : 'Closed' ?>
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Nomination Close:</strong></td>
+                                <td>
+                                    <?= !empty($event['nomination_end_at']) ? date('M j, Y H:i', strtotime($event['nomination_end_at'])) : 'Not set' ?>
                                 </td>
                             </tr>
                         </table>
@@ -299,6 +331,12 @@ $eventStatus = getEventStatus($event);
                     <a href="<?= ORGANIZER_URL ?>/contestants?event=<?= $event['id'] ?>" class="btn btn-outline-primary btn-sm">
                         <i class="fas fa-users me-2"></i>Manage Contestants
                     </a>
+                    <a href="<?= ORGANIZER_URL ?>/events/<?= $event['id'] ?>/nominations" class="btn btn-outline-warning btn-sm">
+                        <i class="fas fa-user-check me-2"></i>Approve Nominations
+                        <?php if (!empty($pendingNominationCount)): ?>
+                            <span class="badge bg-danger ms-1"><?= (int)$pendingNominationCount ?></span>
+                        <?php endif; ?>
+                    </a>
                     <a href="<?= ORGANIZER_URL ?>/voting/analytics?event=<?= $event['id'] ?>" class="btn btn-outline-info btn-sm">
                         <i class="fas fa-chart-bar me-2"></i>View Analytics
                     </a>
@@ -327,6 +365,19 @@ $eventStatus = getEventStatus($event);
                         <i class="fas fa-eye me-2"></i>
                         <?= $event['results_visible'] ? 'Hide' : 'Show' ?> Results
                     </button>
+
+                    <form method="POST" action="<?= ORGANIZER_URL ?>/events/<?= $event['id'] ?>/toggle-nominations" class="d-grid">
+                        <?= $csrfField ?? '' ?>
+                        <?php if (!empty($event['self_nomination_enabled'])): ?>
+                            <button type="submit" class="btn btn-outline-danger btn-sm" onclick="return confirm('Close self-nominations for this event now?')">
+                                <i class="fas fa-lock me-2"></i>Close Nominations
+                            </button>
+                        <?php else: ?>
+                            <button type="submit" class="btn btn-outline-success btn-sm" onclick="return confirm('Open self-nominations for this event now?')">
+                                <i class="fas fa-lock-open me-2"></i>Open Nominations
+                            </button>
+                        <?php endif; ?>
+                    </form>
                     
                     <button class="btn btn-outline-info btn-sm" onclick="sendReminder()">
                         <i class="fas fa-envelope me-2"></i>Send Reminder
@@ -350,7 +401,7 @@ $eventStatus = getEventStatus($event);
             </div>
             <div class="card-body">
                 <div class="row">
-                    <div class="col-md-6">
+                    <div class="col-md-4">
                         <label class="form-label">Public Event URL</label>
                         <div class="input-group">
                             <input type="text" class="form-control" id="eventUrl" value="<?= APP_URL ?>/events/<?= $event['code'] ?>" readonly>
@@ -359,11 +410,20 @@ $eventStatus = getEventStatus($event);
                             </button>
                         </div>
                     </div>
-                    <div class="col-md-6">
+                    <div class="col-md-4">
                         <label class="form-label">Voting URL</label>
                         <div class="input-group">
                             <input type="text" class="form-control" id="votingUrl" value="<?= APP_URL ?>/events/<?= $event['code'] ?>/vote" readonly>
                             <button class="btn btn-outline-secondary" onclick="copyUrl('votingUrl')">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Nomination URL</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="nominationUrl" value="<?= APP_URL ?>/events/<?= $event['code'] ?>/nominate" readonly>
+                            <button class="btn btn-outline-secondary" onclick="copyUrl('nominationUrl')">
                                 <i class="fas fa-copy"></i>
                             </button>
                         </div>

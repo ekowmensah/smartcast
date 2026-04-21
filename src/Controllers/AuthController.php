@@ -223,7 +223,7 @@ class AuthController extends BaseController
                 'active' => 1,
                 'verified' => 0,
                 'ussd_code' => '999', // Shared USSD code for all tenants (*711*999#)
-                'ussd_enabled' => 0 // Disabled by default, can be enabled later
+                'ussd_enabled' => 1 // Disabled by default, can be enabled later
             ];
             
             $tenantId = $this->tenantModel->create($tenantData);

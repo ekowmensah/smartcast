@@ -53,8 +53,8 @@
     
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@SmartCastGH">
-    <meta name="twitter:creator" content="@SmartCastGH">
+    <meta name="twitter:site" content="@BaronCast">
+    <meta name="twitter:creator" content="@Baron">
     <meta name="twitter:title" content="<?= $twitter_title ?? ($title ?? 'SmartCast') . ' - Ghana Digital Voting Platform' ?>">
     <meta name="twitter:description" content="<?= $twitter_description ?? 'Secure mobile money voting in Ghana 🇬🇭 MTN • Vodafone • AirtelTigo supported. Real-time results, SMS receipts, fraud prevention. #DigitalVoting #Ghana' ?>">
     <meta name="twitter:image" content="<?= $twitter_image ?? APP_URL . '/logo1.png' ?>">
@@ -314,8 +314,8 @@
     
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@SmartCastGH">
-    <meta name="twitter:creator" content="@SmartCastGH">
+    <meta name="twitter:site" content="@BaronCast">
+    <meta name="twitter:creator" content="@BaronCast">
     <meta name="twitter:title" content="<?= $twitter_title ?? ($title ?? 'SmartCast') . ' - Ghana Digital Voting Platform' ?>">
     <meta name="twitter:description" content="<?= $twitter_description ?? 'Secure mobile money voting in Ghana 🇬🇭 MTN • Vodafone • AirtelTigo supported. Real-time results, SMS receipts, fraud prevention. #DigitalVoting #Ghana' ?>">
     <meta name="twitter:image" content="<?= $twitter_image ?? APP_URL . '/logo1.png' ?>">

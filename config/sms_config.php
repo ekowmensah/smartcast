@@ -53,7 +53,7 @@ return [
             'name' => 'mNotify Primary',
             'type' => 'mnotify',
             'api_key' => env('MNOTIFY_API_KEY', 'your_mnotify_api_key_here'),
-            'sender_id' => env('MNOTIFY_SENDER_ID', 'SmartCast'),
+            'sender_id' => env('MNOTIFY_SENDER_ID', 'BaronCast'),
             'base_url' => 'https://api.mnotify.com/api/sms/quick',
             'is_active' => true,
             'priority' => 1,

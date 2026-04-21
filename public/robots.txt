@@ -33,7 +33,7 @@ Allow: /public/assets/
 Allow: /public/uploads/
 
 # Sitemap location
-Sitemap: https://smartcast.mensweb.xyz/sitemap.xml
+Sitemap: https://baroncast.online/sitemap.xml
 
 # Crawl delay (be respectful)
 Crawl-delay: 1

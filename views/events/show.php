@@ -134,11 +134,22 @@
             
             <!-- Action Section -->
             <div class="action-section">
+                <?php
+                $eventSlug = isset($event['slug']) && !empty($event['slug']) ? $event['slug'] : ($event['code'] ?? $event['id']);
+                ?>
+                <?php if (!empty($canNominate)): ?>
+                    <div class="cta-container mb-4">
+                        <a href="<?= APP_URL ?>/events/<?= htmlspecialchars($eventSlug) ?>/nominate" class="cta-button-new nomination-cta">
+                            <span class="cta-icon"><i class="fas fa-user-plus"></i></span>
+                            <span class="cta-text">Nominate Yourself</span>
+                            <span class="cta-arrow"><i class="fas fa-arrow-right"></i></span>
+                        </a>
+                        <p class="cta-subtitle">Choose a category and submit your details for organizer review</p>
+                    </div>
+                <?php endif; ?>
+
                 <?php if ($canVote): ?>
                     <div class="cta-container">
-                        <?php 
-                        $eventSlug = isset($event['slug']) && !empty($event['slug']) ? $event['slug'] : $event['id'];
-                        ?>
                         <a href="<?= APP_URL ?>/events/<?= $eventSlug ?>/vote" class="cta-button-new">
                             <span class="cta-icon"><i class="fas fa-vote-yea"></i></span>
                             <span class="cta-text">Start Voting Now</span>
@@ -711,7 +722,7 @@
     backdrop-filter: blur(15px);
     border: 2px solid rgba(255, 255, 255, 0.2);
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 0;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
@@ -789,7 +800,7 @@
     display: inline-flex;
     align-items: center;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0;
 }
 
 .read-more-btn:hover {
@@ -877,7 +888,7 @@
     font-size: 0.9rem;
     opacity: 0.95;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 0;
     font-weight: 600;
     color: white !important;
     text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
@@ -904,7 +915,7 @@
     font-weight: 700;
     font-size: 1.1rem;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 0;
     box-shadow: 0 15px 40px rgba(40, 167, 69, 0.4);
     transition: all 0.3s ease;
     border: 2px solid rgba(255, 255, 255, 0.2);
@@ -914,6 +925,15 @@
     transform: translateY(-3px);
     box-shadow: 0 20px 50px rgba(40, 167, 69, 0.6);
     color: white;
+}
+
+.nomination-cta {
+    background: linear-gradient(135deg, #3758f9 0%, #00a3a3 100%);
+    box-shadow: 0 15px 40px rgba(55, 88, 249, 0.35);
+}
+
+.nomination-cta:hover {
+    box-shadow: 0 20px 50px rgba(55, 88, 249, 0.5);
 }
 
 .cta-icon {
@@ -975,7 +995,7 @@
     font-size: 0.9rem;
     opacity: 0.8;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 0;
     margin-top: 0.5rem;
 }
 
@@ -1690,7 +1710,7 @@
     text-align: center;
     transition: all 0.3s ease;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 0;
 }
 
 .btn-package-modern:hover {

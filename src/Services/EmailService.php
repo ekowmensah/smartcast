@@ -296,12 +296,12 @@ class EmailService
             'smtp_username' => $_ENV['SMTP_USERNAME'] ?? '',
             'smtp_password' => $_ENV['SMTP_PASSWORD'] ?? '',
             'smtp_encryption' => $_ENV['SMTP_ENCRYPTION'] ?? 'tls',
-            'from_email' => $_ENV['FROM_EMAIL'] ?? 'noreply@smartcast.com.gh',
+            'from_email' => $_ENV['FROM_EMAIL'] ?? 'noreply@baroncast.online.gh',
             'from_name' => $_ENV['FROM_NAME'] ?? 'SmartCast',
-            'reply_to_email' => $_ENV['REPLY_TO_EMAIL'] ?? 'support@smartcast.com.gh',
+            'reply_to_email' => $_ENV['REPLY_TO_EMAIL'] ?? 'support@baroncast.online.gh',
             'reply_to_name' => $_ENV['REPLY_TO_NAME'] ?? 'SmartCast Support',
-            'support_email' => $_ENV['SUPPORT_EMAIL'] ?? 'support@smartcast.com.gh',
-            'super_admin_email' => $_ENV['SUPER_ADMIN_EMAIL'] ?? 'admin@smartcast.com.gh',
+            'support_email' => $_ENV['SUPPORT_EMAIL'] ?? 'support@baroncast.online.gh',
+            'super_admin_email' => $_ENV['SUPER_ADMIN_EMAIL'] ?? 'admin@baroncast.online.gh',
             'super_admin_name' => $_ENV['SUPER_ADMIN_NAME'] ?? 'Super Admin'
         ];
     }

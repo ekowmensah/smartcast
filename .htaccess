@@ -3,7 +3,7 @@ RewriteEngine On
 # Handle Angular HTML5 mode and API routes
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteCond %{REQUEST_URI} !^/smartcast/public/
+RewriteCond %{REQUEST_URI} !^/baronprimecast/public/
 RewriteRule ^(.*)$ index.php [QSA,L]
 
 # Security headers

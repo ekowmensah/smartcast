@@ -96,9 +96,9 @@ class FlutterwaveGateway implements PaymentGatewayInterface
                 'redirect_url' => $paymentData['callback_url'] ?? APP_URL . '/payment/callback',
                 // Don't specify payment_options - let Flutterwave show all available options for the country
                 'customer' => [
-                    'email' => $paymentData['email'] ?? 'customer@smartcast.com',
+                    'email' => $paymentData['email'] ?? 'customer@baroncast.online',
                     'phonenumber' => $paymentData['phone'],
-                    'name' => $paymentData['name'] ?? 'SmartCast Voter'
+                    'name' => $paymentData['name'] ?? 'BaronCast Voter'
                 ],
                 'customizations' => [
                     'title' => 'SmartCast Voting',
@@ -148,7 +148,7 @@ class FlutterwaveGateway implements PaymentGatewayInterface
         $phoneNumber = $this->extractPhoneNumber($paymentData['phone']);
         
         $data = [
-            'email' => $paymentData['email'] ?? 'customer@smartcast.com',
+            'email' => $paymentData['email'] ?? 'customer@baroncast.online',
             'name' => [
                 'first' => $paymentData['name'] ?? 'SmartCast',
                 'last' => 'User'

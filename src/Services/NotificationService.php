@@ -133,7 +133,7 @@ class NotificationService
     private function sendTenantRejectionEmail($tenantData, $reason)
     {
         $subject = "Account Application Update - BaronCast";
-        $supportEmail = $_ENV['SUPPORT_EMAIL'] ?? 'support@smartcast.com.gh';
+        $supportEmail = $_ENV['SUPPORT_EMAIL'] ?? 'support@baroncast.online.gh';
         
         $body = "
         <!DOCTYPE html>
@@ -206,7 +206,7 @@ class NotificationService
         $message = "BaronCast Account Update\n\n" .
                    "Your account application for {$tenantData['name']} could not be approved at this time.\n\n" .
                    (!empty($reason) ? "Reason: {$reason}\n\n" : "") .
-                   "Contact support@smartcast.com.gh for assistance.\n\n" .
+                   "Contact support@baroncast.online.gh for assistance.\n\n" .
                    "Thank you for your interest in BaronCast.";
         
         return $this->smsService->sendSms($gateway, $tenantData['phone'], $message);

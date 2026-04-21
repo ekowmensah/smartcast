@@ -111,7 +111,7 @@ class PaymentService
                 'phone' => $paymentData['phone'] ?? '',
                 'reference' => $reference,
                 'currency' => $paymentData['currency'] ?? 'GHS',
-                'email' => $paymentData['email'] ?? 'voter@smartcast.com',
+                'email' => $paymentData['email'] ?? 'voter@baroncast.online',
                 'customer_name' => $paymentData['customer_name'] ?? 'BaronCast Voter',
                 'name' => $paymentData['name'] ?? $paymentData['customer_name'] ?? 'BaronCast Voter',
                 'description' => $paymentData['description'],
@@ -203,7 +203,7 @@ class PaymentService
                 'currency' => $paymentData['currency'] ?? 'GHS',
                 'payment_method' => 'card',
                 'phone_number' => $paymentData['phone'] ?? null,
-                'email' => $paymentData['email'] ?? 'voter@smartcast.com',
+                'email' => $paymentData['email'] ?? 'voter@baroncast.online',
                 'customer_name' => $paymentData['customer_name'] ?? 'BaronCast Voter',
                 'description' => $paymentData['description'],
                 'metadata' => json_encode($paymentData['metadata']),
@@ -223,7 +223,7 @@ class PaymentService
                 'return_url' => $paymentData['return_url'] ?? null,
                 'cancellation_url' => $paymentData['cancellation_url'] ?? null,
                 'phone' => $paymentData['phone'] ?? '',
-                'email' => $paymentData['email'] ?? 'voter@smartcast.com',
+                'email' => $paymentData['email'] ?? 'voter@baroncast.online',
                 'customer_name' => $paymentData['customer_name'] ?? 'BaronCast Voter'
             ];
             

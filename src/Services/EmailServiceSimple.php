@@ -147,11 +147,11 @@ class EmailServiceSimple
     private function loadConfig()
     {
         return [
-            'from_email' => $_ENV['FROM_EMAIL'] ?? 'noreply@smartcast.com.gh',
+            'from_email' => $_ENV['FROM_EMAIL'] ?? 'noreply@baroncast.online.gh',
             'from_name' => $_ENV['FROM_NAME'] ?? 'SmartCast',
-            'reply_to_email' => $_ENV['REPLY_TO_EMAIL'] ?? 'support@smartcast.com.gh',
+            'reply_to_email' => $_ENV['REPLY_TO_EMAIL'] ?? 'support@baroncast.online.gh',
             'reply_to_name' => $_ENV['REPLY_TO_NAME'] ?? 'SmartCast Support',
-            'support_email' => $_ENV['SUPPORT_EMAIL'] ?? 'support@smartcast.com.gh'
+            'support_email' => $_ENV['SUPPORT_EMAIL'] ?? 'support@baroncast.online.gh'
         ];
     }
     

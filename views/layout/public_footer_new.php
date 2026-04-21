@@ -100,7 +100,7 @@
                             <i class="fas fa-envelope"></i>
                             <div>
                                 <strong>Email</strong>
-                                <p>hello@smartcast.gh</p>
+                                <p>hello@baroncast.online</p>
                             </div>
                         </div>
                         <div class="contact-item">
