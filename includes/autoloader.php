@@ -16,7 +16,7 @@ if (file_exists($composerAutoloader)) {
 
 spl_autoload_register(function ($class) {
     // Convert namespace to file path
-    $prefix = 'BaronCast\\';
+    $prefix = 'SmartCast\\';
     $base_dir = __DIR__ . '/../src/';
     
     // Check if the class uses the namespace prefix
